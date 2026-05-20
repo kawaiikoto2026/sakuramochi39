@@ -1,0 +1,2716 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>コトバカード — Kartu Kosakata Bahasa Jepang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;700;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --sumi:     #1C1C1E;
+  --sumi-mid: #2D2D30;
+  --washi:    #F7F3EC;
+  --washi-2:  #EDE8DF;
+  --vermil:   #C0392B;
+  --vermil-lt:#E74C3C;
+  --indigo:   #1B3A5C;
+  --indigo-lt:#2471A3;
+  --gold:     #B7860B;
+  --gold-lt:  #D4AC0D;
+  --moss:     #2D6A4F;
+  --moss-lt:  #3A9968;
+  --shadow-sm: 0 2px 8px rgba(28,28,30,.08);
+  --shadow-md: 0 6px 24px rgba(28,28,30,.12);
+  --shadow-lg: 0 16px 48px rgba(28,28,30,.18);
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 20px;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--washi);
+  color: var(--sumi);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+.page { display: none; }
+.page.active { display: block; }
+
+/* HEADER */
+.site-header {
+  background: var(--sumi);
+  color: var(--washi);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 3px solid var(--vermil);
+}
+.header-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: .8rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.logo { display: flex; align-items: center; gap: .7rem; text-decoration: none; color: inherit; cursor: pointer; }
+.logo-kanji { font-family: 'Noto Serif JP', serif; font-size: 1.7rem; line-height: 1; color: var(--gold-lt); letter-spacing: -.02em; }
+.logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+.logo-text strong { font-family: 'Zen Kaku Gothic New', sans-serif; font-size: .95rem; font-weight: 700; letter-spacing: .05em; }
+.logo-text span { font-size: .65rem; opacity: .6; letter-spacing: .1em; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; }
+.header-tema { font-family: 'JetBrains Mono', monospace; font-size: .72rem; color: var(--gold-lt); opacity: .8; letter-spacing: .08em; text-align: right; }
+
+/* HOME */
+.home-hero {
+  background: var(--sumi);
+  color: var(--washi);
+  padding: 3.5rem 1.5rem 2.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.home-hero::before {
+  content: '語';
+  position: absolute;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 22rem;
+  right: -4rem;
+  top: -5rem;
+  opacity: .04;
+  line-height: 1;
+  pointer-events: none;
+}
+.home-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(-45deg, transparent 0, transparent 28px, rgba(192,57,43,.04) 28px, rgba(192,57,43,.04) 30px);
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  border: 1px solid rgba(183,134,11,.4);
+  color: var(--gold-lt);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .68rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  padding: .28rem .8rem;
+  border-radius: 2rem;
+  margin-bottom: 1.2rem;
+  position: relative;
+  z-index: 1;
+}
+.hero-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: .04em;
+  position: relative;
+  z-index: 1;
+  line-height: 1.2;
+}
+.hero-title em { color: var(--vermil-lt); font-style: normal; }
+.hero-sub { margin-top: .7rem; opacity: .65; font-size: .9rem; letter-spacing: .04em; position: relative; z-index: 1; line-height: 1.7; }
+
+.tema-section { max-width: 1000px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .7rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--vermil);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--vermil); opacity: .25; }
+
+.tema-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+.tema-card {
+  background: #fff;
+  border: 1.5px solid var(--washi-2);
+  border-radius: var(--r-md);
+  padding: 1.4rem;
+  cursor: pointer;
+  transition: all .2s ease;
+  position: relative;
+  overflow: hidden;
+}
+.tema-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px; height: 100%;
+  background: var(--tema-color, var(--vermil));
+  border-radius: 4px 0 0 4px;
+}
+.tema-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--tema-color, var(--vermil)); }
+.tema-icon { font-size: 2rem; margin-bottom: .6rem; display: block; }
+.tema-jp { font-family: 'Noto Serif JP', serif; font-size: 1.3rem; font-weight: 600; display: block; margin-bottom: .2rem; }
+.tema-id { font-size: .8rem; color: #777; margin-bottom: .6rem; display: block; }
+.tema-count { font-family: 'JetBrains Mono', monospace; font-size: .7rem; color: var(--tema-color, var(--vermil)); display: flex; align-items: center; gap: .3rem; }
+
+/* DETAIL PAGE */
+#page-detail { max-width: 820px; margin: 0 auto; padding: 2rem 1.2rem 4rem; }
+.breadcrumb { display: flex; align-items: center; gap: .5rem; font-family: 'JetBrains Mono', monospace; font-size: .72rem; color: #888; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.breadcrumb a { color: var(--indigo-lt); text-decoration: none; cursor: pointer; }
+.breadcrumb a:hover { text-decoration: underline; }
+.breadcrumb-sep { opacity: .4; }
+
+.word-nav-strip { display: flex; gap: .4rem; overflow-x: auto; margin-bottom: 1.5rem; padding-bottom: .4rem; scrollbar-width: thin; }
+.word-nav-pill { flex-shrink: 0; padding: .35rem .75rem; border-radius: 2rem; border: 1.5px solid var(--washi-2); background: #fff; font-family: 'Noto Serif JP', serif; font-size: .85rem; cursor: pointer; transition: all .15s; white-space: nowrap; }
+.word-nav-pill:hover { border-color: var(--vermil); color: var(--vermil); }
+.word-nav-pill.active { background: var(--sumi); border-color: var(--sumi); color: var(--washi); }
+
+.kanji-hero {
+  background: var(--sumi);
+  border-radius: var(--r-lg);
+  padding: 2rem;
+  color: var(--washi);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 1.2rem;
+}
+.kanji-hero::after {
+  content: attr(data-bg);
+  position: absolute;
+  right: -1rem;
+  bottom: -2rem;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 10rem;
+  opacity: .06;
+  line-height: 1;
+  pointer-events: none;
+}
+.kanji-hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.kanji-display { font-family: 'Noto Serif JP', serif; font-size: clamp(3.5rem, 10vw, 5rem); line-height: 1; font-weight: 600; margin-bottom: .4rem; letter-spacing: -.02em; }
+.kanji-furigana { font-size: 1.3rem; color: var(--gold-lt); font-weight: 400; margin-bottom: .25rem; font-family: 'Noto Sans JP', sans-serif; }
+.kanji-romaji { font-family: 'JetBrains Mono', monospace; font-size: .82rem; opacity: .55; letter-spacing: .08em; }
+.kanji-meaning { margin-top: 1.2rem; border-top: 1px solid rgba(247,243,236,.12); padding-top: 1rem; display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; }
+.meaning-id-text { font-size: 1.4rem; font-weight: 700; }
+.meaning-desc { font-size: .85rem; opacity: .6; line-height: 1.5; }
+.kanji-tags { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .8rem; }
+.tag { font-family: 'JetBrains Mono', monospace; font-size: .65rem; letter-spacing: .06em; padding: .2rem .6rem; border-radius: 2rem; font-weight: 500; }
+.tag-jlpt  { background: rgba(192,57,43,.2);  color: #ff8f84; border: 1px solid rgba(192,57,43,.3); }
+.tag-hinshi { background: rgba(36,113,163,.2); color: #7ec8f0; border: 1px solid rgba(36,113,163,.3); }
+.tag-tema  { background: rgba(183,134,11,.2);  color: var(--gold-lt); border: 1px solid rgba(183,134,11,.3); }
+
+.btn-audio {
+  background: var(--vermil);
+  border: none;
+  border-radius: 50%;
+  width: 60px; height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(192,57,43,.4);
+  transition: transform .15s, box-shadow .15s;
+  position: relative;
+}
+.btn-audio:hover { transform: scale(1.1); box-shadow: 0 6px 24px rgba(192,57,43,.55); }
+.btn-audio:active { transform: scale(.93); }
+.btn-audio svg { width: 24px; height: 24px; fill: #fff; }
+.audio-ripple { position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--vermil); animation: ripple 2s ease-out infinite; opacity: 0; }
+@keyframes ripple { 0% { opacity: .7; transform: scale(.85); } 100% { opacity: 0; transform: scale(1.45); } }
+
+.hatsuon-card { background: #fff; border-radius: var(--r-md); border: 1.5px solid var(--washi-2); padding: 1.5rem; margin-bottom: 1.2rem; }
+.card-header { display: flex; align-items: center; gap: .5rem; margin-bottom: 1.1rem; }
+.card-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+.card-title { font-size: .88rem; font-weight: 700; letter-spacing: .04em; }
+.card-sub { font-size: .72rem; color: #888; margin-top: .05rem; }
+
+.mora-row { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 1rem; align-items: flex-end; }
+.mora-unit { display: flex; flex-direction: column; align-items: center; gap: .3rem; }
+.mora-box { width: 48px; height: 48px; border-radius: var(--r-sm); display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif JP', serif; font-size: 1.35rem; font-weight: 600; border: 2px solid transparent; transition: all .2s; }
+.mora-box.high { background: rgba(192,57,43,.1); border-color: var(--vermil); color: var(--vermil); }
+.mora-box.low  { background: rgba(45,106,79,.08); border-color: var(--moss); color: var(--moss); }
+.mora-arrow { font-size: .65rem; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+.mora-arrow.high { color: var(--vermil); }
+.mora-arrow.low  { color: var(--moss); }
+.pitch-legend { display: flex; gap: .8rem; flex-wrap: wrap; font-size: .72rem; margin-bottom: .8rem; }
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: .3rem; }
+.pitch-type-badge { display: inline-block; background: var(--indigo); color: #fff; font-family: 'JetBrains Mono', monospace; font-size: .68rem; padding: .2rem .6rem; border-radius: 2rem; margin-bottom: .5rem; letter-spacing: .04em; }
+.pitch-desc { font-size: .84rem; line-height: 1.75; color: #444; }
+
+.kalimat-list { display: flex; flex-direction: column; gap: .8rem; margin-bottom: 1.2rem; }
+.kalimat-card { background: #fff; border-radius: var(--r-md); border: 1.5px solid var(--washi-2); padding: 1.2rem 1.4rem; border-left: 4px solid var(--indigo); transition: transform .15s, box-shadow .15s; }
+.kalimat-card:hover { transform: translateX(3px); box-shadow: var(--shadow-sm); }
+.kalimat-jp { font-family: 'Noto Serif JP', serif; font-size: 1.1rem; line-height: 1.9; margin-bottom: .35rem; }
+.kalimat-jp .hl { color: var(--vermil); font-weight: 700; }
+.kalimat-romaji { font-family: 'JetBrains Mono', monospace; font-size: .75rem; color: #999; margin-bottom: .3rem; line-height: 1.6; }
+.kalimat-id { font-size: .88rem; color: #555; line-height: 1.6; }
+
+.bunpou-wrap { background: var(--indigo); border-radius: var(--r-lg); padding: 1.8rem; margin-bottom: 1.2rem; color: var(--washi); }
+.bunpou-wrap .card-title { color: var(--washi); }
+.bunpou-wrap .card-sub   { color: rgba(247,243,236,.55); }
+.bunpou-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .9rem; margin-top: 1rem; }
+.bunpou-item { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: var(--r-sm); padding: 1rem; }
+.bp-pattern { font-family: 'JetBrains Mono', monospace; font-size: .82rem; color: var(--gold-lt); margin-bottom: .4rem; letter-spacing: .04em; }
+.bp-exp { font-size: .8rem; opacity: .75; line-height: 1.65; margin-bottom: .6rem; }
+.bp-ex-jp { font-family: 'Noto Serif JP', serif; font-size: .88rem; color: #9ED5FF; line-height: 1.7; }
+.bp-ex-id { font-size: .72rem; opacity: .55; margin-top: .2rem; line-height: 1.5; }
+
+.game-banner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  background: linear-gradient(135deg, var(--moss), #1B4D36);
+  border-radius: var(--r-lg);
+  padding: 1.8rem;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--washi);
+  transition: transform .2s, box-shadow .2s;
+  box-shadow: 0 6px 24px rgba(45,106,79,.35);
+  margin-bottom: 1.2rem;
+}
+.game-banner:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(45,106,79,.45); }
+.game-banner h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: .3rem; }
+.game-banner p { font-size: .82rem; opacity: .78; line-height: 1.6; }
+.game-banner-img { width: 90px; height: 90px; border-radius: var(--r-md); overflow: hidden; flex-shrink: 0; border: 2px solid rgba(255,255,255,.2); background: rgba(255,255,255,.1); display: flex; align-items: center; justify-content: center; font-size: 2.8rem; }
+
+.card-nav-bar { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 0 0; border-top: 1px solid var(--washi-2); }
+.btn-nav { display: flex; align-items: center; gap: .4rem; padding: .55rem 1.3rem; border-radius: 2rem; background: var(--sumi); color: var(--washi); border: none; cursor: pointer; font-family: 'Noto Sans JP', sans-serif; font-size: .82rem; font-weight: 500; transition: background .15s; }
+.btn-nav:hover { background: var(--vermil); }
+.btn-nav:disabled { opacity: .35; cursor: default; }
+.btn-nav:disabled:hover { background: var(--sumi); }
+.nav-dots { display: flex; gap: .35rem; align-items: center; }
+.nav-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--washi-2); cursor: pointer; transition: background .15s, transform .15s; border: 1.5px solid #ccc; }
+.nav-dot.active { background: var(--vermil); border-color: var(--vermil); transform: scale(1.4); }
+
+/* GAME PAGE - FREE WRITE MODE */
+#page-game { max-width: 760px; margin: 0 auto; padding: 2rem 1.2rem 4rem; }
+.game-topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.8rem; }
+.btn-back { display: flex; align-items: center; gap: .4rem; padding: .45rem 1rem; border-radius: 2rem; background: #fff; color: var(--sumi); border: 1.5px solid var(--washi-2); cursor: pointer; font-family: 'Noto Sans JP', sans-serif; font-size: .8rem; font-weight: 500; transition: all .15s; }
+.btn-back:hover { border-color: var(--sumi); }
+.game-score-display { font-family: 'JetBrains Mono', monospace; font-size: .78rem; color: #888; }
+.game-card { background: #fff; border-radius: var(--r-lg); border: 1.5px solid var(--washi-2); overflow: hidden; box-shadow: var(--shadow-md); }
+.game-card-header { background: var(--sumi); color: var(--washi); padding: 1.4rem 1.8rem; display: flex; align-items: center; gap: 1rem; }
+.game-target-kanji { font-family: 'Noto Serif JP', serif; font-size: 2.5rem; font-weight: 600; line-height: 1; }
+.game-target-info { display: flex; flex-direction: column; gap: .2rem; }
+.game-target-kana { font-size: .95rem; color: var(--gold-lt); }
+.game-target-meaning { font-size: .8rem; opacity: .6; }
+.game-body { padding: 1.5rem 1.8rem; }
+
+/* Free-write textarea */
+.freewrite-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .7rem;
+  letter-spacing: .12em;
+  color: #888;
+  margin-bottom: .5rem;
+  text-transform: uppercase;
+}
+.freewrite-area {
+  width: 100%;
+  min-height: 80px;
+  border: 2px solid var(--washi-2);
+  border-radius: var(--r-sm);
+  padding: .9rem 1rem;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.1rem;
+  color: var(--sumi);
+  background: var(--washi);
+  resize: vertical;
+  outline: none;
+  transition: border-color .2s;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+.freewrite-area:focus { border-color: var(--indigo-lt); background: #fff; }
+.freewrite-area.correct-border { border-color: var(--moss); background: rgba(45,106,79,.04); }
+.freewrite-area.wrong-border   { border-color: var(--vermil); background: rgba(192,57,43,.04); }
+
+.game-controls { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.btn-game { padding: .5rem 1.2rem; border-radius: 2rem; border: none; cursor: pointer; font-family: 'Noto Sans JP', sans-serif; font-size: .82rem; font-weight: 500; transition: all .15s; }
+.btn-check { background: var(--indigo); color: #fff; }
+.btn-check:hover { background: var(--indigo-lt); }
+.btn-reset { background: var(--washi-2); color: var(--sumi); }
+.btn-reset:hover { background: #ddd; }
+.btn-next  { background: var(--moss); color: #fff; }
+.btn-next:hover { background: var(--moss-lt); }
+.btn-check:disabled { opacity: .5; cursor: default; }
+
+/* Feedback panel */
+.game-feedback {
+  border-radius: var(--r-sm);
+  padding: .9rem 1.1rem;
+  font-size: .85rem;
+  line-height: 1.8;
+  display: none;
+  margin-top: .5rem;
+}
+.game-feedback.correct-fb { background: rgba(45,106,79,.08); border: 1.5px solid var(--moss); color: var(--moss); display: block; }
+.game-feedback.wrong-fb   { background: rgba(192,57,43,.07); border: 1.5px solid var(--vermil); color: var(--vermil); display: block; }
+.game-feedback.loading-fb { background: rgba(27,58,92,.05); border: 1.5px solid var(--indigo-lt); color: var(--indigo); display: block; }
+.game-feedback.info-fb    { background: rgba(183,134,11,.08); border: 1.5px solid var(--gold); color: #7a5700; display: block; }
+
+/* Correction detail box */
+.correction-box {
+  background: #fff;
+  border: 1.5px solid var(--washi-2);
+  border-radius: var(--r-sm);
+  padding: 1rem 1.2rem;
+  margin-top: .8rem;
+  font-size: .84rem;
+  line-height: 1.8;
+  color: var(--sumi);
+}
+.correction-section { margin-bottom: .6rem; }
+.correction-section:last-child { margin-bottom: 0; }
+.correction-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .65rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #999;
+  margin-bottom: .2rem;
+}
+.correction-value { font-family: 'Noto Serif JP', serif; font-size: 1rem; color: var(--sumi); }
+.correction-value.highlight-correct { color: var(--moss); font-weight: 600; }
+.correction-value.highlight-wrong   { color: var(--vermil); }
+
+.game-score-bar { display: flex; gap: .6rem; flex-wrap: wrap; padding-top: 1rem; border-top: 1px solid var(--washi-2); font-family: 'JetBrains Mono', monospace; font-size: .78rem; color: #888; }
+.score-item { display: flex; align-items: center; gap: .3rem; }
+.score-dot-correct { width: 8px; height: 8px; border-radius: 50%; background: var(--moss); }
+.score-dot-wrong   { width: 8px; height: 8px; border-radius: 50%; background: var(--vermil); }
+
+/* Loading spinner */
+.spinner {
+  display: inline-block;
+  width: 14px; height: 14px;
+  border: 2px solid rgba(27,58,92,.3);
+  border-top-color: var(--indigo);
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  margin-right: .4rem;
+  vertical-align: middle;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ANIMATIONS */
+.fade-in { animation: fadeUp .35s ease both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .kanji-hero-top { flex-direction: column; }
+  .game-banner { grid-template-columns: 1fr; }
+  .game-banner-img { display: none; }
+  .bunpou-grid { grid-template-columns: 1fr; }
+  .kanji-display { font-size: 3.5rem; }
+  .game-card-header { flex-direction: column; align-items: flex-start; }
+}
+
+.header-actions { display: flex; align-items: center; gap: .7rem; }
+.btn-guru-header {
+  background: rgba(183,134,11,.15);
+  border: 1px solid rgba(183,134,11,.35);
+  color: var(--gold-lt);
+  border-radius: 2rem;
+  padding: .3rem .85rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .68rem;
+  letter-spacing: .06em;
+  cursor: pointer;
+  transition: all .2s;
+}
+.btn-guru-header:hover { background: rgba(183,134,11,.28); }
+
+/* ═══ MODAL NAMA SISWA ═══ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(28,28,30,.65);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  backdrop-filter: blur(4px);
+}
+.modal-overlay.hidden { display: none; }
+.modal-box {
+  background: #fff;
+  border-radius: var(--r-lg);
+  padding: 2rem;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+  animation: modalIn .25s ease both;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(20px) scale(.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.modal-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: .4rem;
+  color: var(--sumi);
+}
+.modal-sub { font-size: .84rem; color: #777; margin-bottom: 1.5rem; line-height: 1.6; }
+.modal-field { margin-bottom: 1rem; }
+.modal-label {
+  display: block;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--sumi);
+  margin-bottom: .4rem;
+  font-family: 'JetBrains Mono', monospace;
+}
+.modal-input {
+  width: 100%;
+  padding: .7rem 1rem;
+  border: 1.5px solid var(--washi-2);
+  border-radius: var(--r-sm);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: .92rem;
+  color: var(--sumi);
+  background: var(--washi);
+  transition: border-color .15s;
+  outline: none;
+}
+.modal-input:focus { border-color: var(--indigo-lt); background: #fff; }
+.modal-error { font-size: .78rem; color: var(--vermil); margin-top: .35rem; display: none; }
+.modal-error.show { display: block; }
+.btn-modal-primary {
+  width: 100%;
+  padding: .75rem;
+  background: var(--moss);
+  color: #fff;
+  border: none;
+  border-radius: var(--r-sm);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: .92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s;
+  margin-top: .5rem;
+}
+.btn-modal-primary:hover { background: var(--moss-lt); }
+.btn-modal-cancel {
+  width: 100%;
+  padding: .6rem;
+  background: transparent;
+  color: #888;
+  border: none;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: .84rem;
+  cursor: pointer;
+  margin-top: .4rem;
+  transition: color .15s;
+}
+.btn-modal-cancel:hover { color: var(--sumi); }
+
+
+/* ═══ GURU PANEL ═══ */
+#page-guru {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 1.2rem 4rem;
+}
+.guru-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.guru-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--sumi);
+}
+.guru-subtitle { font-size: .82rem; color: #888; margin-top: .2rem; }
+.btn-logout {
+  padding: .4rem 1rem;
+  border: 1.5px solid var(--washi-2);
+  border-radius: 2rem;
+  background: #fff;
+  color: var(--vermil);
+  font-size: .78rem;
+  font-family: 'JetBrains Mono', monospace;
+  cursor: pointer;
+  transition: all .15s;
+}
+.btn-logout:hover { background: var(--vermil); color: #fff; border-color: var(--vermil); }
+.score-summary-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: .8rem;
+  margin-bottom: 2rem;
+}
+.summary-card {
+  background: #fff;
+  border: 1.5px solid var(--washi-2);
+  border-radius: var(--r-md);
+  padding: 1.2rem;
+  text-align: center;
+}
+.summary-val {
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--indigo);
+  line-height: 1;
+  margin-bottom: .3rem;
+}
+.summary-lbl { font-size: .72rem; color: #999; letter-spacing: .06em; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; }
+.score-filters {
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.2rem;
+  align-items: center;
+}
+.filter-label { font-size: .78rem; color: #888; font-family: 'JetBrains Mono', monospace; margin-right: .3rem; }
+.filter-btn {
+  padding: .3rem .8rem;
+  border-radius: 2rem;
+  border: 1.5px solid var(--washi-2);
+  background: #fff;
+  font-size: .75rem;
+  cursor: pointer;
+  transition: all .15s;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+.filter-btn.active { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+.filter-btn:hover:not(.active) { border-color: var(--indigo-lt); color: var(--indigo-lt); }
+.score-table-wrap {
+  background: #fff;
+  border: 1.5px solid var(--washi-2);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.score-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .84rem;
+}
+.score-table thead { background: var(--sumi); color: var(--washi); }
+.score-table th {
+  padding: .85rem 1rem;
+  text-align: left;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .68rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.score-table td { padding: .8rem 1rem; border-bottom: 1px solid var(--washi-2); vertical-align: middle; }
+.score-table tr:last-child td { border-bottom: none; }
+.score-table tbody tr:hover { background: var(--washi); }
+.score-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: .2rem .65rem;
+  border-radius: 2rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .75rem;
+  font-weight: 700;
+}
+.score-badge.hi  { background: rgba(45,106,79,.12);  color: var(--moss); }
+.score-badge.mid { background: rgba(183,134,11,.12); color: var(--gold); }
+.score-badge.lo  { background: rgba(192,57,43,.1);   color: var(--vermil); }
+.tema-badge {
+  display: inline-block;
+  padding: .15rem .55rem;
+  border-radius: 2rem;
+  font-size: .7rem;
+  background: rgba(27,58,92,.08);
+  color: var(--indigo);
+  font-family: 'JetBrains Mono', monospace;
+}
+.no-data-msg {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #aaa;
+  font-size: .9rem;
+}
+.no-data-msg .no-data-icon { font-size: 2.5rem; margin-bottom: .7rem; }
+.guru-search {
+  flex: 1;
+  min-width: 180px;
+  padding: .42rem .9rem;
+  border: 1.5px solid var(--washi-2);
+  border-radius: 2rem;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: .82rem;
+  outline: none;
+  transition: border-color .15s;
+}
+.guru-search:focus { border-color: var(--indigo-lt); }
+.btn-clear-scores {
+  padding: .35rem .9rem;
+  border: 1.5px solid rgba(192,57,43,.3);
+  border-radius: 2rem;
+  background: rgba(192,57,43,.06);
+  color: var(--vermil);
+  font-size: .72rem;
+  cursor: pointer;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: .04em;
+  transition: all .15s;
+}
+.btn-clear-scores:hover { background: var(--vermil); color: #fff; }
+
+
+.score-summary-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: .8rem;
+  margin-bottom: 2rem;
+}
+.summary-card {
+  background: #fff;
+  border: 1.5px solid var(--washi-2);
+  border-radius: var(--r-md);
+  padding: 1.2rem;
+  text-align: center;
+}
+.summary-val {
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--indigo);
+  line-height: 1;
+  margin-bottom: .3rem;
+}
+.summary-lbl { font-size: .72rem; color: #999; letter-spacing: .06em; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; }
+.score-filters {
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.2rem;
+  align-items: center;
+}
+.filter-label { font-size: .78rem; color: #888; font-family: 'JetBrains Mono', monospace; margin-right: .3rem; }
+.filter-btn {
+  padding: .3rem .8rem;
+  border-radius: 2rem;
+  border: 1.5px solid var(--washi-2);
+  background: #fff;
+  font-size: .75rem;
+  cursor: pointer;
+  transition: all .15s;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+.filter-btn.active { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+.filter-btn:hover:not(.active) { border-color: var(--indigo-lt); color: var(--indigo-lt); }
+
+.score-filters {
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.2rem;
+  align-items: center;
+}
+.filter-label { font-size: .78rem; color: #888; font-family: 'JetBrains Mono', monospace; margin-right: .3rem; }
+.filter-btn {
+  padding: .3rem .8rem;
+  border-radius: 2rem;
+  border: 1.5px solid var(--washi-2);
+  background: #fff;
+  font-size: .75rem;
+  cursor: pointer;
+  transition: all .15s;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+.filter-btn.active { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+.filter-btn:hover:not(.active) { border-color: var(--indigo-lt); color: var(--indigo-lt); }
+
+.score-table-wrap {
+  background: #fff;
+  border: 1.5px solid var(--washi-2);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.score-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .84rem;
+}
+.score-table thead { background: var(--sumi); color: var(--washi); }
+.score-table th {
+  padding: .85rem 1rem;
+  text-align: left;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .68rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.score-table td { padding: .8rem 1rem; border-bottom: 1px solid var(--washi-2); vertical-align: middle; }
+.score-table tr:last-child td { border-bottom: none; }
+.score-table tbody tr:hover { background: var(--washi); }
+.score-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: .2rem .65rem;
+  border-radius: 2rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .75rem;
+  font-weight: 700;
+}
+.score-badge.hi  { background: rgba(45,106,79,.12);  color: var(--moss); }
+.score-badge.mid { background: rgba(183,134,11,.12); color: var(--gold); }
+.score-badge.lo  { background: rgba(192,57,43,.1);   color: var(--vermil); }
+.tema-badge {
+  display: inline-block;
+  padding: .15rem .55rem;
+  border-radius: 2rem;
+  font-size: .7rem;
+  background: rgba(27,58,92,.08);
+  color: var(--indigo);
+  font-family: 'JetBrains Mono', monospace;
+}
+.no-data-msg {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #aaa;
+  font-size: .9rem;
+}
+.no-data-msg .no-data-icon { font-size: 2.5rem; margin-bottom: .7rem; }
+
+/* DELETE ROW BUTTON */
+.btn-del-row {
+  padding: .2rem .55rem;
+  border: 1.5px solid rgba(192,57,43,.3);
+  border-radius: 2rem;
+  background: transparent;
+  color: var(--vermil);
+  font-size: .68rem;
+  cursor: pointer;
+  font-family: 'JetBrains Mono', monospace;
+  transition: all .15s;
+  white-space: nowrap;
+}
+.btn-del-row:hover { background: var(--vermil); color: #fff; }
+
+/* ANIMATIONS */
+.fade-in { animation: fadeUp .35s ease both; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .kanji-hero-top { flex-direction: column; }
+  .game-banner { grid-template-columns: 1fr; }
+  .game-banner-img { display: none; }
+  .bunpou-grid { grid-template-columns: 1fr; }
+  .kanji-display { font-size: 3.5rem; }
+  .game-card-header { flex-direction: column; align-items: flex-start; }
+  .score-table th:nth-child(4), .score-table td:nth-child(4) { display: none; }
+  .score-table th:last-child, .score-table td:last-child { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo" onclick="showPage('home')">
+      <span class="logo-kanji">語</span>
+      <div class="logo-text">
+        <strong>コトバカード</strong>
+        <span>Kotoba Flashcard</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="header-tema" id="headerTema"></div>
+      <button class="btn-guru-header" onclick="openGuruPanel()">👨‍🏫 Pengajar</button>
+    </div>
+  </div>
+</header>
+
+<!-- MODAL: NAMA SISWA -->
+<div class="modal-overlay hidden" id="modalNama">
+  <div class="modal-box">
+    <div class="modal-title">📝 Sebelum Mulai Latihan</div>
+    <div class="modal-sub">Masukkan nama kamu agar skor latihan dapat dicatat dan dilaporkan kepada pengajar.</div>
+    <div class="modal-field">
+      <label class="modal-label" for="inputNama">Nama Siswa</label>
+      <input class="modal-input" id="inputNama" type="text" placeholder="Contoh: Budi Santoso" autocomplete="off">
+      <div class="modal-error" id="errNama">Nama tidak boleh kosong!</div>
+    </div>
+    <button class="btn-modal-primary" onclick="confirmNamaSiswa()">✏️ Mulai Latihan</button>
+    <button class="btn-modal-cancel" onclick="cancelModalNama()">Batalkan</button>
+  </div>
+</div>
+
+<!-- MODAL: LOGIN PENGAJAR -->
+<div class="modal-overlay hidden" id="modalGuru">
+  <div class="modal-box">
+    <div class="modal-title">👨‍🏫 Login Pengajar</div>
+    <div class="modal-sub">Masukkan nama pengajar dan password untuk mengakses laporan nilai siswa.</div>
+    <div class="modal-field">
+      <label class="modal-label" for="inputNim">Pengajar</label>
+      <input class="modal-input" id="inputNim" type="text" placeholder="Nama Pengajar" autocomplete="off">
+    </div>
+    <div class="modal-field">
+      <label class="modal-label" for="inputPass">Password</label>
+      <input class="modal-input" id="inputPass" type="password" placeholder="Password">
+      <div class="modal-error" id="errGuru">Nama pengajar atau password salah.</div>
+    </div>
+    <button class="btn-modal-primary" onclick="loginGuru()" style="background:var(--indigo)">🔓 Masuk</button>
+    <button class="btn-modal-cancel" onclick="cancelModalGuru()">Batalkan</button>
+  </div>
+</div>
+
+<!-- PAGE: HOME -->
+<div id="page-home" class="page active">
+  <div class="home-hero">
+    <div class="hero-eyebrow">✦ Media Pembelajaran Interaktif</div>
+    <h1 class="hero-title">コトバ<em>カード</em></h1>
+    <p class="hero-sub">Kartu Kosakata Bahasa Jepang • Cara Baca • Hatsuon • Bunpou<br>Tersedia dalam berbagai tema pembelajaran N5</p>
+  </div>
+  <section class="tema-section">
+    <div class="section-label">Pilih Tema Pembelajaran</div>
+    <div class="tema-grid" id="temaGrid"></div>
+  </section>
+</div>
+
+<!-- PAGE: DETAIL -->
+<div id="page-detail" class="page"></div>
+
+<!-- PAGE: GAME -->
+<div id="page-game" class="page"></div>
+
+<!-- PAGE: PENGAJAR -->
+<div id="page-guru" class="page">
+  <div id="page-guru-inner" style="max-width:860px;margin:0 auto;padding:2rem 1.2rem 4rem">
+    <div class="guru-header-bar">
+      <div>
+        <div class="guru-title">📊 Laporan Nilai Siswa</div>
+        <div class="guru-subtitle">Data skor latihan yang tersimpan di browser ini</div>
+      </div>
+      <div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap">
+        <button class="btn-clear-scores" onclick="exportCSV()">⬇ Export CSV</button>
+        <button class="btn-logout" onclick="logoutGuru()">⬅ Keluar</button>
+      </div>
+    </div>
+    <div class="score-summary-bar" id="guruSummary"></div>
+    <div class="score-filters">
+      <span class="filter-label">Filter Tema:</span>
+      <button class="filter-btn active" data-filter="semua" onclick="filterScores('semua',this)">Semua</button>
+      <button class="filter-btn" data-filter="shokuji" onclick="filterScores('shokuji',this)">食事</button>
+      <button class="filter-btn" data-filter="nichijou" onclick="filterScores('nichijou',this)">日常</button>
+      <button class="filter-btn" data-filter="shizen" onclick="filterScores('shizen',this)">自然</button>
+      <button class="filter-btn" data-filter="mono" onclick="filterScores('mono',this)">物</button>
+      <input class="guru-search" id="guruSearch" type="text" placeholder="🔍 Cari nama siswa..." oninput="renderScoreTable()">
+      <button class="btn-clear-scores" onclick="clearAllScores()">🗑 Hapus Semua</button>
+    </div>
+    <div class="score-table-wrap">
+      <table class="score-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nama Siswa</th>
+            <th>Tema</th>
+            <th>Kosakata</th>
+            <th>Benar</th>
+            <th>Salah</th>
+            <th>Skor</th>
+            <th>Waktu</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="scoreTableBody"></tbody>
+      </table>
+      <div class="no-data-msg hidden" id="noDataMsg">
+        <div class="no-data-icon">📭</div>
+        Belum ada data skor tersimpan.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DB = {
+  shokuji: {
+    label: "食事", labelId: "Makanan & Minuman",
+    icon: "🍱", color: "#C0392B",
+    words: [
+      {
+        kanji:"食べ物", kana:"たべもの", romaji:"tabemono",
+        meaning:"Makanan", desc:"Segala jenis benda yang dimakan",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["た","べ","も","の"], pattern:["L","H","L","L"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Dimulai dari nada rendah (低), naik di mora ke-2 (べ), kemudian turun dan tetap rendah hingga akhir." },
+        kalimat:[
+          { jp:"この食べ物はとてもおいしいです。", hl:"食べ物", romaji:"Kono tabemono wa totemo oishii desu.", id:"Makanan ini sangat enak." },
+          { jp:"あなたの好きな食べ物は何ですか。", hl:"食べ物", romaji:"Anata no suki na tabemono wa nan desu ka.", id:"Makanan kesukaan kamu apa?" },
+          { jp:"日本の食べ物は体にいいです。", hl:"食べ物", romaji:"Nihon no tabemono wa karada ni ii desu.", id:"Makanan Jepang baik untuk tubuh." }
+        ],
+        bunpou:[
+          { pattern:"〜は〜です", exp:"Kalimat nominal dasar: Subyek + は + Predikat + です", exJp:"この食べ物はおいしいです。", exId:"Makanan ini enak." },
+          { pattern:"〜の〜", exp:"Partikel の menyatakan kepunyaan atau keterangan nomina", exJp:"日本の食べ物", exId:"Makanan (dari/khas) Jepang" }
+        ],
+        game:{ kotoba:"食べ物", meaning:"Makanan", bpRef:"〜は〜です" }
+      },
+      {
+        kanji:"飲み物", kana:"のみもの", romaji:"nomimono",
+        meaning:"Minuman", desc:"Segala jenis cairan yang diminum",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["の","み","も","の"], pattern:["L","H","L","L"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama, naik di mora ke-2 (み), lalu turun dan datar rendah." },
+        kalimat:[
+          { jp:"飲み物は何にしますか。", hl:"飲み物", romaji:"Nomimono wa nani ni shimasu ka.", id:"Minumannya mau apa?" },
+          { jp:"冷たい飲み物をください。", hl:"飲み物", romaji:"Tsumetai nomimono wo kudasai.", id:"Tolong berikan minuman yang dingin." },
+          { jp:"この飲み物はとても甘いです。", hl:"飲み物", romaji:"Kono nomimono wa totemo amai desu.", id:"Minuman ini sangat manis." }
+        ],
+        bunpou:[
+          { pattern:"〜は何にしますか", exp:"Menanyakan pilihan seseorang — umum dipakai di restoran", exJp:"飲み物は何にしますか。", exId:"Minumannya mau apa?" },
+          { pattern:"〜をください", exp:"Meminta sesuatu secara sopan (di toko/restoran)", exJp:"飲み物をください。", exId:"Tolong berikan minumannya." }
+        ],
+        game:{ kotoba:"飲み物", meaning:"Minuman", bpRef:"〜をください" }
+      },
+      {
+        kanji:"朝ご飯", kana:"あさごはん", romaji:"asagohan",
+        meaning:"Sarapan", desc:"Makan pagi; makanan yang dikonsumsi di pagi hari",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["あ","さ","ご","は","ん"], pattern:["L","H","H","H","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah hanya di mora pertama, kemudian naik mulai mora ke-2 dan tetap tinggi sampai akhir." },
+        kalimat:[
+          { jp:"毎朝、朝ご飯を食べます。", hl:"朝ご飯", romaji:"Maiasa, asagohan wo tabemasu.", id:"Setiap pagi, saya makan sarapan." },
+          { jp:"朝ご飯は何を食べましたか。", hl:"朝ご飯", romaji:"Asagohan wa nani wo tabemashita ka.", id:"Tadi sarapan makan apa?" },
+          { jp:"朝ご飯を食べないで学校に行きました。", hl:"朝ご飯", romaji:"Asagohan wo tabenai de gakkou ni ikimashita.", id:"Saya pergi ke sekolah tanpa sarapan." }
+        ],
+        bunpou:[
+          { pattern:"毎〜〜ます", exp:"Rutinitas: 'setiap [waktu], melakukan [kegiatan]'", exJp:"毎朝、朝ご飯を食べます。", exId:"Setiap pagi sarapan." },
+          { pattern:"〜を食べます", exp:"Partikel を sebagai penanda objek langsung verba", exJp:"朝ご飯を食べます。", exId:"Makan sarapan." }
+        ],
+        game:{ kotoba:"朝ご飯", meaning:"Sarapan", bpRef:"毎〜〜ます" }
+      },
+      {
+        kanji:"食べる", kana:"たべる", romaji:"taberu",
+        meaning:"Makan", desc:"Kata kerja: memasukkan makanan ke dalam mulut",
+        jlpt:"N5", hinshi:"動詞（Verba）",
+        hatsuon:{ morae:["た","べ","る"], pattern:["L","H","L"], type:"中高型 (Nakadaka)", typeEn:"Middle-High / Nakadaka", desc:"Nada rendah di mora pertama, naik di mora ke-2, lalu turun di mora ke-3." },
+        kalimat:[
+          { jp:"私は毎日野菜を食べます。", hl:"食べ", romaji:"Watashi wa mainichi yasai wo tabemasu.", id:"Saya makan sayur setiap hari." },
+          { jp:"何を食べたいですか。", hl:"食べ", romaji:"Nani wo tabetai desu ka.", id:"Mau makan apa?" },
+          { jp:"ゆっくり食べてください。", hl:"食べ", romaji:"Yukkuri tabete kudasai.", id:"Tolong makan dengan perlahan." }
+        ],
+        bunpou:[
+          { pattern:"〜を食べます", exp:"Partikel を sebagai penanda objek makan", exJp:"ご飯を食べます。", exId:"Makan nasi." },
+          { pattern:"〜を食べたいです", exp:"Menyatakan keinginan untuk makan sesuatu", exJp:"寿司を食べたいです。", exId:"Ingin makan sushi." }
+        ],
+        game:{ kotoba:"食べる", meaning:"Makan", bpRef:"〜を食べます" }
+      },
+      {
+        kanji:"飲む", kana:"のむ", romaji:"nomu",
+        meaning:"Minum", desc:"Kata kerja: menelan cairan atau minuman",
+        jlpt:"N5", hinshi:"動詞（Verba）",
+        hatsuon:{ morae:["の","む"], pattern:["L","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama, naik di mora ke-2 dan tetap tinggi." },
+        kalimat:[
+          { jp:"毎朝、お茶を飲みます。", hl:"飲", romaji:"Maiasa, ocha wo nomimasu.", id:"Setiap pagi saya minum teh." },
+          { jp:"水をたくさん飲んでください。", hl:"飲", romaji:"Mizu wo takusan nonde kudasai.", id:"Tolong minum banyak air." },
+          { jp:"この薬を飲みましたか。", hl:"飲", romaji:"Kono kusuri wo nomimashita ka.", id:"Sudah minum obat ini?" }
+        ],
+        bunpou:[
+          { pattern:"〜を飲みます", exp:"Minum sesuatu; を menandai objek yang diminum", exJp:"お茶を飲みます。", exId:"Minum teh." },
+          { pattern:"〜をたくさん飲む", exp:"Minum sesuatu dalam jumlah banyak", exJp:"水をたくさん飲む。", exId:"Minum banyak air." }
+        ],
+        game:{ kotoba:"飲む", meaning:"Minum", bpRef:"〜を飲みます" }
+      },
+      {
+        kanji:"ご飯", kana:"ごはん", romaji:"gohan",
+        meaning:"Nasi / Makanan", desc:"Nasi yang sudah dimasak; juga berarti makanan secara umum",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["ご","は","ん"], pattern:["L","H","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama, naik mulai mora ke-2 dan tetap tinggi." },
+        kalimat:[
+          { jp:"ご飯を食べましょう。", hl:"ご飯", romaji:"Gohan wo tabemashoo.", id:"Mari makan." },
+          { jp:"今日のご飯は何ですか。", hl:"ご飯", romaji:"Kyou no gohan wa nan desu ka.", id:"Makan hari ini apa?" },
+          { jp:"ご飯の時間です。", hl:"ご飯", romaji:"Gohan no jikan desu.", id:"Ini waktunya makan." }
+        ],
+        bunpou:[
+          { pattern:"〜を食べましょう", exp:"Mengajak seseorang untuk makan bersama", exJp:"ご飯を食べましょう。", exId:"Mari makan." },
+          { pattern:"〜の時間です", exp:"Menyatakan ini adalah waktunya sesuatu", exJp:"ご飯の時間です。", exId:"Waktunya makan." }
+        ],
+        game:{ kotoba:"ご飯", meaning:"Nasi / Makanan", bpRef:"〜を食べましょう" }
+      },
+      {
+        kanji:"水", kana:"みず", romaji:"mizu",
+        meaning:"Air", desc:"Air (H₂O); cairan bening yang diminum",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["み","ず"], pattern:["H","L"], type:"頭高型 (Atamadaka)", typeEn:"Head-High / Atamadaka", desc:"Nada tinggi di mora pertama (み), turun di mora ke-2 (ず). Partikel yang mengikuti bernada rendah." },
+        kalimat:[
+          { jp:"水を一杯ください。", hl:"水", romaji:"Mizu wo ippai kudasai.", id:"Tolong berikan segelas air." },
+          { jp:"毎日八杯の水を飲みます。", hl:"水", romaji:"Mainichi happai no mizu wo nomimasu.", id:"Saya minum delapan gelas air setiap hari." },
+          { jp:"この水はきれいですか。", hl:"水", romaji:"Kono mizu wa kirei desu ka.", id:"Apakah air ini bersih?" }
+        ],
+        bunpou:[
+          { pattern:"〜を一杯ください", exp:"Meminta satu porsi/gelas dari sesuatu", exJp:"水を一杯ください。", exId:"Tolong satu gelas air." },
+          { pattern:"〜杯の〜を飲む", exp:"Minum sesuatu dalam satuan gelas/cangkir", exJp:"八杯の水を飲む。", exId:"Minum delapan gelas air." }
+        ],
+        game:{ kotoba:"水", meaning:"Air", bpRef:"〜をください" }
+      },
+      {
+        kanji:"お茶", kana:"おちゃ", romaji:"ocha",
+        meaning:"Teh", desc:"Minuman teh Jepang; teh hijau (grüner Tee)",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["お","ち","ゃ"], pattern:["L","H","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama, naik mulai mora ke-2 dan tetap tinggi." },
+        kalimat:[
+          { jp:"お茶を一杯いかがですか。", hl:"お茶", romaji:"Ocha wo ippai ikaga desu ka.", id:"Bagaimana kalau minum secangkir teh?" },
+          { jp:"日本のお茶はおいしいです。", hl:"お茶", romaji:"Nihon no ocha wa oishii desu.", id:"Teh Jepang itu enak." },
+          { jp:"毎日お茶を飲みます。", hl:"お茶", romaji:"Mainichi ocha wo nomimasu.", id:"Saya minum teh setiap hari." }
+        ],
+        bunpou:[
+          { pattern:"〜はいかがですか", exp:"Menawarkan sesuatu dengan sopan", exJp:"お茶はいかがですか。", exId:"Bagaimana kalau (minum) teh?" },
+          { pattern:"〜はおいしいです", exp:"Menyatakan sesuatu itu enak", exJp:"お茶はおいしいです。", exId:"Teh itu enak." }
+        ],
+        game:{ kotoba:"お茶", meaning:"Teh", bpRef:"〜はいかがですか" }
+      },
+      {
+        kanji:"肉", kana:"にく", romaji:"niku",
+        meaning:"Daging", desc:"Daging hewan; protein hewani",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["に","く"], pattern:["H","L"], type:"頭高型 (Atamadaka)", typeEn:"Head-High / Atamadaka", desc:"Nada tinggi di mora pertama (に), turun di mora ke-2 (く)." },
+        kalimat:[
+          { jp:"私は肉が好きです。", hl:"肉", romaji:"Watashi wa niku ga suki desu.", id:"Saya suka daging." },
+          { jp:"この肉はとてもやわらかいです。", hl:"肉", romaji:"Kono niku wa totemo yawarakai desu.", id:"Daging ini sangat empuk." },
+          { jp:"スーパーで肉を買いました。", hl:"肉", romaji:"Suupaa de niku wo kaimashita.", id:"Saya membeli daging di supermarket." }
+        ],
+        bunpou:[
+          { pattern:"〜が好きです", exp:"Menyatakan kesukaan pada sesuatu", exJp:"肉が好きです。", exId:"Saya suka daging." },
+          { pattern:"〜はとても〜いです", exp:"Menyatakan kualitas yang sangat menonjol", exJp:"肉はとてもやわらかいです。", exId:"Dagingnya sangat empuk." }
+        ],
+        game:{ kotoba:"肉", meaning:"Daging", bpRef:"〜が好きです" }
+      },
+      {
+        kanji:"魚", kana:"さかな", romaji:"sakana",
+        meaning:"Ikan", desc:"Hewan air; ikan sebagai makanan",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["さ","か","な"], pattern:["L","H","L"], type:"中高型 (Nakadaka)", typeEn:"Middle-High / Nakadaka", desc:"Nada rendah di mora pertama, tinggi di mora ke-2, turun di mora ke-3." },
+        kalimat:[
+          { jp:"日本人は魚をよく食べます。", hl:"魚", romaji:"Nihonjin wa sakana wo yoku tabemasu.", id:"Orang Jepang sering makan ikan." },
+          { jp:"この魚は新鮮ですか。", hl:"魚", romaji:"Kono sakana wa shinsen desu ka.", id:"Apakah ikan ini segar?" },
+          { jp:"魚が好きではありません。", hl:"魚", romaji:"Sakana ga suki dewa arimasen.", id:"Saya tidak suka ikan." }
+        ],
+        bunpou:[
+          { pattern:"〜をよく食べます", exp:"Sering makan sesuatu; よく = sering", exJp:"魚をよく食べます。", exId:"Sering makan ikan." },
+          { pattern:"〜が好きではありません", exp:"Menyatakan ketidaksukaan pada sesuatu", exJp:"魚が好きではありません。", exId:"Tidak suka ikan." }
+        ],
+        game:{ kotoba:"魚", meaning:"Ikan", bpRef:"〜が好きですか" }
+      },
+      {
+        kanji:"野菜", kana:"やさい", romaji:"yasai",
+        meaning:"Sayur", desc:"Tumbuhan yang dimakan sebagai lauk atau sayuran",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["や","さ","い"], pattern:["L","H","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama, naik mulai mora ke-2 dan tetap tinggi." },
+        kalimat:[
+          { jp:"野菜は体にいいです。", hl:"野菜", romaji:"Yasai wa karada ni ii desu.", id:"Sayur baik untuk tubuh." },
+          { jp:"毎日野菜を食べてください。", hl:"野菜", romaji:"Mainichi yasai wo tabete kudasai.", id:"Tolong makan sayur setiap hari." },
+          { jp:"この野菜はどこで買いましたか。", hl:"野菜", romaji:"Kono yasai wa doko de kaimashita ka.", id:"Sayur ini beli di mana?" }
+        ],
+        bunpou:[
+          { pattern:"〜は体にいいです", exp:"Menyatakan sesuatu baik untuk kesehatan", exJp:"野菜は体にいいです。", exId:"Sayur baik untuk tubuh." },
+          { pattern:"〜を食べてください", exp:"Meminta/menyuruh seseorang untuk makan sesuatu", exJp:"野菜を食べてください。", exId:"Tolong makan sayurannya." }
+        ],
+        game:{ kotoba:"野菜", meaning:"Sayur", bpRef:"〜は体にいいです" }
+      },
+      {
+        kanji:"果物", kana:"くだもの", romaji:"kudamono",
+        meaning:"Buah", desc:"Buah-buahan; hasil tumbuhan yang manis",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["く","だ","も","の"], pattern:["L","H","H","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama, naik mulai mora ke-2 dan tetap tinggi." },
+        kalimat:[
+          { jp:"果物の中でリンゴが一番好きです。", hl:"果物", romaji:"Kudamono no naka de ringo ga ichiban suki desu.", id:"Di antara buah-buahan, saya paling suka apel." },
+          { jp:"毎朝果物を食べます。", hl:"果物", romaji:"Maiasa kudamono wo tabemasu.", id:"Setiap pagi saya makan buah." },
+          { jp:"果物はどこで売っていますか。", hl:"果物", romaji:"Kudamono wa doko de utte imasu ka.", id:"Buah dijual di mana?" }
+        ],
+        bunpou:[
+          { pattern:"〜の中で〜が一番好き", exp:"Menyatakan favorit di antara suatu kategori", exJp:"果物の中でリンゴが一番好きです。", exId:"Di antara buah, paling suka apel." },
+          { pattern:"〜で売っていますか", exp:"Menanyakan di mana sesuatu dijual", exJp:"果物はどこで売っていますか。", exId:"Buah dijual di mana?" }
+        ],
+        game:{ kotoba:"果物", meaning:"Buah", bpRef:"〜が一番好きです" }
+      },
+      {
+        kanji:"昼ご飯", kana:"ひるごはん", romaji:"hirugohan",
+        meaning:"Makan Siang", desc:"Makan siang; makanan yang dimakan di siang hari",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["ひ","る","ご","は","ん"], pattern:["L","H","H","H","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama, naik mulai mora ke-2 dan tetap tinggi." },
+        kalimat:[
+          { jp:"昼ご飯は一緒に食べませんか。", hl:"昼ご飯", romaji:"Hirugohan wa issho ni tabemasen ka.", id:"Mau makan siang bersama?" },
+          { jp:"昼ご飯は十二時に食べます。", hl:"昼ご飯", romaji:"Hirugohan wa juuniji ni tabemasu.", id:"Saya makan siang pukul 12." },
+          { jp:"今日の昼ご飯は何ですか。", hl:"昼ご飯", romaji:"Kyou no hirugohan wa nan desu ka.", id:"Makan siang hari ini apa?" }
+        ],
+        bunpou:[
+          { pattern:"〜は一緒に〜ませんか", exp:"Mengajak seseorang melakukan sesuatu bersama (sopan)", exJp:"昼ご飯は一緒に食べませんか。", exId:"Mau makan siang bersama?" },
+          { pattern:"〜は〜時に食べます", exp:"Menyatakan waktu makan sesuatu", exJp:"昼ご飯は十二時に食べます。", exId:"Makan siang pukul 12." }
+        ],
+        game:{ kotoba:"昼ご飯", meaning:"Makan Siang", bpRef:"〜は一緒に〜ませんか" }
+      },
+      {
+        kanji:"晩ご飯", kana:"ばんごはん", romaji:"bangohan",
+        meaning:"Makan Malam", desc:"Makan malam; makanan yang dimakan di malam hari",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["ば","ん","ご","は","ん"], pattern:["L","H","H","H","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama, naik mulai mora ke-2 dan tetap tinggi." },
+        kalimat:[
+          { jp:"晩ご飯を作りました。", hl:"晩ご飯", romaji:"Bangohan wo tsukurimashita.", id:"Saya sudah memasak makan malam." },
+          { jp:"晩ご飯は七時ごろ食べます。", hl:"晩ご飯", romaji:"Bangohan wa shichiji goro tabemasu.", id:"Saya makan malam sekitar pukul 7." },
+          { jp:"今夜の晩ご飯は魚です。", hl:"晩ご飯", romaji:"Konya no bangohan wa sakana desu.", id:"Makan malam malam ini adalah ikan." }
+        ],
+        bunpou:[
+          { pattern:"〜を作りました", exp:"Menyatakan telah membuat/memasak sesuatu", exJp:"晩ご飯を作りました。", exId:"Sudah memasak makan malam." },
+          { pattern:"〜は〜時ごろ食べます", exp:"Makan sekitar jam tertentu; ごろ = kira-kira", exJp:"七時ごろ食べます。", exId:"Makan sekitar pukul 7." }
+        ],
+        game:{ kotoba:"晩ご飯", meaning:"Makan Malam", bpRef:"〜を作りました" }
+      },
+      {
+        kanji:"おいしい", kana:"おいしい", romaji:"oishii",
+        meaning:"Enak", desc:"Kata sifat yang menyatakan rasa lezat/enak",
+        jlpt:"N5", hinshi:"形容詞（Adjektiva）",
+        hatsuon:{ morae:["お","い","し","い"], pattern:["L","H","H","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama, naik mulai mora ke-2 dan tetap tinggi." },
+        kalimat:[
+          { jp:"このラーメンはとてもおいしいです。", hl:"おいしい", romaji:"Kono raamen wa totemo oishii desu.", id:"Ramen ini sangat enak." },
+          { jp:"おいしそうですね。", hl:"おいし", romaji:"Oishisou desu ne.", id:"Kelihatannya enak ya." },
+          { jp:"おいしいと思います。", hl:"おいしい", romaji:"Oishii to omoimasu.", id:"Saya rasa enak." }
+        ],
+        bunpou:[
+          { pattern:"〜はとても〜いです", exp:"Sangat (adjektiva)-i; penekanan kualitas", exJp:"とてもおいしいです。", exId:"Sangat enak." },
+          { pattern:"〜そうです", exp:"Kelihatannya / tampak ...; perkiraan dari penampilan", exJp:"おいしそうです。", exId:"Kelihatannya enak." }
+        ],
+        game:{ kotoba:"おいしい", meaning:"Enak", bpRef:"〜はとても〜いです" }
+      },
+      {
+        kanji:"レストラン", kana:"レストラン", romaji:"resutoran",
+        meaning:"Restoran", desc:"Tempat makan formal; dari bahasa Prancis 'restaurant'",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["レ","ス","ト","ラ","ン"], pattern:["L","H","H","H","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama, naik mulai mora ke-2 dan tetap tinggi." },
+        kalimat:[
+          { jp:"このレストランはとても有名です。", hl:"レストラン", romaji:"Kono resutoran wa totemo yuumei desu.", id:"Restoran ini sangat terkenal." },
+          { jp:"レストランで晩ご飯を食べましょう。", hl:"レストラン", romaji:"Resutoran de bangohan wo tabemashoo.", id:"Mari makan malam di restoran." },
+          { jp:"このレストランの料理はおいしいです。", hl:"レストラン", romaji:"Kono resutoran no ryouri wa oishii desu.", id:"Masakan restoran ini enak." }
+        ],
+        bunpou:[
+          { pattern:"〜で〜を食べましょう", exp:"Mengajak makan di suatu tempat", exJp:"レストランで食べましょう。", exId:"Mari makan di restoran." },
+          { pattern:"〜はとても有名です", exp:"Menyatakan sesuatu sangat terkenal", exJp:"レストランはとても有名です。", exId:"Restoran ini sangat terkenal." }
+        ],
+        game:{ kotoba:"レストラン", meaning:"Restoran", bpRef:"〜で〜を食べましょう" }
+      }
+    ]
+  },
+
+  nichijou: {
+    label: "日常生活", labelId: "Kehidupan Sehari-hari",
+    icon: "🏡", color: "#1B3A5C",
+    words: [
+      {
+        kanji:"学校", kana:"がっこう", romaji:"gakkou",
+        meaning:"Sekolah", desc:"Tempat belajar formal; institusi pendidikan",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["が","っ","こ","う"], pattern:["L","H","L","L"], type:"中高型 (Nakadaka)", typeEn:"Middle-High / Nakadaka", desc:"Nada rendah di mora pertama, tinggi di mora ke-2, lalu turun di mora ke-3 dan ke-4." },
+        kalimat:[
+          { jp:"私は毎日学校に行きます。", hl:"学校", romaji:"Watashi wa mainichi gakkou ni ikimasu.", id:"Saya pergi ke sekolah setiap hari." },
+          { jp:"学校は九時に始まります。", hl:"学校", romaji:"Gakkou wa kuji ni hajimarimasu.", id:"Sekolah dimulai pukul 9." },
+          { jp:"学校の近くにコンビニがあります。", hl:"学校", romaji:"Gakkou no chikaku ni konbini ga arimasu.", id:"Ada minimarket di dekat sekolah." }
+        ],
+        bunpou:[
+          { pattern:"〜に行きます", exp:"Pergi ke suatu tempat; に sebagai penanda tujuan", exJp:"学校に行きます。", exId:"Pergi ke sekolah." },
+          { pattern:"〜の近くに〜があります", exp:"Ada sesuatu di dekat suatu tempat", exJp:"学校の近くにコンビニがあります。", exId:"Ada minimarket dekat sekolah." }
+        ],
+        game:{ kotoba:"学校", meaning:"Sekolah", bpRef:"〜に行きます" }
+      },
+      {
+        kanji:"友達", kana:"ともだち", romaji:"tomodachi",
+        meaning:"Teman", desc:"Orang yang bersahabat dekat; sahabat",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["と","も","だ","ち"], pattern:["L","H","H","L"], type:"中高型 (Nakadaka)", typeEn:"Middle-High / Nakadaka", desc:"Rendah di mora pertama, naik di mora ke-2 dan ke-3, kemudian turun di mora terakhir." },
+        kalimat:[
+          { jp:"友達と一緒に映画を見ました。", hl:"友達", romaji:"Tomodachi to issho ni eiga wo mimashita.", id:"Saya menonton film bersama teman." },
+          { jp:"友達に誕生日プレゼントをあげました。", hl:"友達", romaji:"Tomodachi ni tanjoubi purezento wo agemashita.", id:"Saya memberikan hadiah ulang tahun kepada teman." },
+          { jp:"新しい友達ができました。", hl:"友達", romaji:"Atarashii tomodachi ga dekimashita.", id:"Saya mendapat teman baru." }
+        ],
+        bunpou:[
+          { pattern:"〜と一緒に〜", exp:"Melakukan sesuatu bersama seseorang", exJp:"友達と一緒に行きます。", exId:"Pergi bersama teman." },
+          { pattern:"〜ができました", exp:"Sesuatu berhasil terbentuk/terwujud", exJp:"友達ができました。", exId:"Mendapat teman." }
+        ],
+        game:{ kotoba:"友達", meaning:"Teman", bpRef:"〜と一緒に〜" }
+      },
+      {
+        kanji:"起きる", kana:"おきる", romaji:"okiru",
+        meaning:"Bangun", desc:"Kata kerja: bangun tidur; berdiri dari tempat berbaring",
+        jlpt:"N5", hinshi:"動詞（Verba）",
+        hatsuon:{ morae:["お","き","る"], pattern:["L","H","L"], type:"中高型 (Nakadaka)", typeEn:"Middle-High / Nakadaka", desc:"Nada rendah di mora pertama, naik di mora ke-2, turun di mora ke-3." },
+        kalimat:[
+          { jp:"毎朝六時に起きます。", hl:"起き", romaji:"Maiasa rokuji ni okimasu.", id:"Saya bangun pukul 6 setiap pagi." },
+          { jp:"もう起きましたか。", hl:"起き", romaji:"Mou okimashita ka.", id:"Sudah bangun?" },
+          { jp:"今日は早く起きました。", hl:"起き", romaji:"Kyou wa hayaku okimashita.", id:"Hari ini saya bangun lebih awal." }
+        ],
+        bunpou:[
+          { pattern:"〜時に起きます", exp:"Bangun tidur pada jam tertentu; に menandai waktu", exJp:"六時に起きます。", exId:"Bangun pukul 6." },
+          { pattern:"もう〜ましたか", exp:"Menanyakan apakah sudah melakukan sesuatu", exJp:"もう起きましたか。", exId:"Sudah bangun?" }
+        ],
+        game:{ kotoba:"起きる", meaning:"Bangun", bpRef:"〜時に起きます" }
+      },
+      {
+        kanji:"寝る", kana:"ねる", romaji:"neru",
+        meaning:"Tidur", desc:"Kata kerja: pergi tidur; berbaring untuk beristirahat",
+        jlpt:"N5", hinshi:"動詞（Verba）",
+        hatsuon:{ morae:["ね","る"], pattern:["H","L"], type:"頭高型 (Atamadaka)", typeEn:"Head-High / Atamadaka", desc:"Nada tinggi di mora pertama (ね), turun di mora ke-2 (る)." },
+        kalimat:[
+          { jp:"私は毎晩十一時に寝ます。", hl:"寝", romaji:"Watashi wa maiban juuichiji ni nemasu.", id:"Saya tidur pukul 11 setiap malam." },
+          { jp:"早く寝てください。", hl:"寝", romaji:"Hayaku nete kudasai.", id:"Tolong tidur lebih awal." },
+          { jp:"昨日は何時に寝ましたか。", hl:"寝", romaji:"Kinou wa nanji ni nemashita ka.", id:"Kemarin tidur jam berapa?" }
+        ],
+        bunpou:[
+          { pattern:"〜時に寝ます", exp:"Tidur pada jam tertentu", exJp:"十一時に寝ます。", exId:"Tidur pukul 11." },
+          { pattern:"早く〜てください", exp:"Menyuruh melakukan sesuatu lebih awal/cepat", exJp:"早く寝てください。", exId:"Tolong tidur lebih awal." }
+        ],
+        game:{ kotoba:"寝る", meaning:"Tidur", bpRef:"〜時に寝ます" }
+      },
+      {
+        kanji:"行く", kana:"いく", romaji:"iku",
+        meaning:"Pergi", desc:"Kata kerja: bergerak menuju suatu tempat; pergi",
+        jlpt:"N5", hinshi:"動詞（Verba）",
+        hatsuon:{ morae:["い","く"], pattern:["L","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama, naik di mora ke-2 dan tetap tinggi." },
+        kalimat:[
+          { jp:"学校に行きます。", hl:"行き", romaji:"Gakkou ni ikimasu.", id:"Saya pergi ke sekolah." },
+          { jp:"どこに行きますか。", hl:"行き", romaji:"Doko ni ikimasu ka.", id:"Pergi ke mana?" },
+          { jp:"一緒に図書館に行きませんか。", hl:"行き", romaji:"Issho ni toshokan ni ikimasen ka.", id:"Mau pergi ke perpustakaan bersama?" }
+        ],
+        bunpou:[
+          { pattern:"〜に行きます", exp:"Pergi ke tempat tertentu; に sebagai penanda tujuan", exJp:"学校に行きます。", exId:"Pergi ke sekolah." },
+          { pattern:"〜に行きませんか", exp:"Ajakan untuk pergi ke suatu tempat (sopan)", exJp:"一緒に行きませんか。", exId:"Mau pergi bersama?" }
+        ],
+        game:{ kotoba:"行く", meaning:"Pergi", bpRef:"〜に行きます" }
+      },
+      {
+        kanji:"来る", kana:"くる", romaji:"kuru",
+        meaning:"Datang", desc:"Kata kerja tidak beraturan: bergerak menuju pembicara; datang",
+        jlpt:"N5", hinshi:"動詞（Verba）",
+        hatsuon:{ morae:["く","る"], pattern:["H","L"], type:"頭高型 (Atamadaka)", typeEn:"Head-High / Atamadaka", desc:"Nada tinggi di mora pertama (く), turun di mora ke-2 (る)." },
+        kalimat:[
+          { jp:"田中さんが来ました。", hl:"来", romaji:"Tanaka-san ga kimashita.", id:"Pak/Bu Tanaka datang." },
+          { jp:"明日何時に来ますか。", hl:"来", romaji:"Ashita nanji ni kimasu ka.", id:"Besok datang jam berapa?" },
+          { jp:"友達が家に来ます。", hl:"来", romaji:"Tomodachi ga ie ni kimasu.", id:"Teman datang ke rumah." }
+        ],
+        bunpou:[
+          { pattern:"〜が来ました", exp:"Seseorang/sesuatu telah datang; が sebagai penanda subjek", exJp:"友達が来ました。", exId:"Teman sudah datang." },
+          { pattern:"〜に来ます", exp:"Datang ke suatu tempat", exJp:"家に来ます。", exId:"Datang ke rumah." }
+        ],
+        game:{ kotoba:"来る", meaning:"Datang", bpRef:"〜が来ました" }
+      },
+      {
+        kanji:"帰る", kana:"かえる", romaji:"kaeru",
+        meaning:"Pulang", desc:"Kata kerja: kembali ke tempat asal; pulang",
+        jlpt:"N5", hinshi:"動詞（Verba）",
+        hatsuon:{ morae:["か","え","る"], pattern:["L","H","L"], type:"中高型 (Nakadaka)", typeEn:"Middle-High / Nakadaka", desc:"Nada rendah di mora pertama, naik di mora ke-2, turun di mora ke-3." },
+        kalimat:[
+          { jp:"六時に家に帰ります。", hl:"帰り", romaji:"Rokuji ni ie ni kaerimasu.", id:"Saya pulang ke rumah pukul 6." },
+          { jp:"早く帰りたいです。", hl:"帰り", romaji:"Hayaku kaeritai desu.", id:"Saya ingin segera pulang." },
+          { jp:"もう帰りましたか。", hl:"帰り", romaji:"Mou kaerimashita ka.", id:"Sudah pulang?" }
+        ],
+        bunpou:[
+          { pattern:"〜に帰ります", exp:"Pulang ke suatu tempat", exJp:"家に帰ります。", exId:"Pulang ke rumah." },
+          { pattern:"〜たいです", exp:"Menyatakan keinginan untuk melakukan sesuatu", exJp:"帰りたいです。", exId:"Ingin pulang." }
+        ],
+        game:{ kotoba:"帰る", meaning:"Pulang", bpRef:"〜に帰ります" }
+      },
+      {
+        kanji:"勉強する", kana:"べんきょうする", romaji:"benkyou suru",
+        meaning:"Belajar", desc:"Kata kerja: melakukan studi; belajar sesuatu",
+        jlpt:"N5", hinshi:"動詞（Verba）",
+        hatsuon:{ morae:["べ","ん","き","ょ","う"], pattern:["L","H","H","H","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama, naik mulai mora ke-2 dan tetap tinggi." },
+        kalimat:[
+          { jp:"毎日日本語を勉強します。", hl:"勉強", romaji:"Mainichi nihongo wo benkyou shimasu.", id:"Saya belajar bahasa Jepang setiap hari." },
+          { jp:"図書館で勉強しましょう。", hl:"勉強", romaji:"Toshokan de benkyou shimashoo.", id:"Mari belajar di perpustakaan." },
+          { jp:"試験のために勉強しています。", hl:"勉強", romaji:"Shiken no tame ni benkyou shite imasu.", id:"Saya sedang belajar untuk ujian." }
+        ],
+        bunpou:[
+          { pattern:"〜を勉強します", exp:"Belajar sesuatu; を menandai materi yang dipelajari", exJp:"日本語を勉強します。", exId:"Belajar bahasa Jepang." },
+          { pattern:"〜で勉強します", exp:"Belajar di suatu tempat; で menandai tempat aktivitas", exJp:"図書館で勉強します。", exId:"Belajar di perpustakaan." }
+        ],
+        game:{ kotoba:"勉強する", meaning:"Belajar", bpRef:"〜を勉強します" }
+      },
+      {
+        kanji:"働く", kana:"はたらく", romaji:"hataraku",
+        meaning:"Bekerja", desc:"Kata kerja: melakukan pekerjaan; beraktivitas secara produktif",
+        jlpt:"N5", hinshi:"動詞（Verba）",
+        hatsuon:{ morae:["は","た","ら","く"], pattern:["L","H","H","L"], type:"中高型 (Nakadaka)", typeEn:"Middle-High / Nakadaka", desc:"Nada rendah di mora pertama, naik di mora ke-2 dan ke-3, turun di mora terakhir." },
+        kalimat:[
+          { jp:"父は会社で働いています。", hl:"働い", romaji:"Chichi wa kaisha de hataraite imasu.", id:"Ayah sedang bekerja di perusahaan." },
+          { jp:"週に五日働きます。", hl:"働き", romaji:"Shuu ni itsuka hatarakimasu.", id:"Saya bekerja 5 hari seminggu." },
+          { jp:"どこで働いていますか。", hl:"働い", romaji:"Doko de hataraite imasu ka.", id:"Bekerja di mana?" }
+        ],
+        bunpou:[
+          { pattern:"〜で働いています", exp:"Sedang bekerja di suatu tempat (kondisi berlanjut)", exJp:"会社で働いています。", exId:"Bekerja di perusahaan." },
+          { pattern:"週に〜日働きます", exp:"Bekerja sekian hari dalam seminggu", exJp:"週に五日働きます。", exId:"Bekerja 5 hari seminggu." }
+        ],
+        game:{ kotoba:"働く", meaning:"Bekerja", bpRef:"〜で働いています" }
+      },
+      {
+        kanji:"休む", kana:"やすむ", romaji:"yasumu",
+        meaning:"Istirahat", desc:"Kata kerja: beristirahat; tidak masuk kerja/sekolah",
+        jlpt:"N5", hinshi:"動詞（Verba）",
+        hatsuon:{ morae:["や","す","む"], pattern:["L","H","L"], type:"中高型 (Nakadaka)", typeEn:"Middle-High / Nakadaka", desc:"Nada rendah di mora pertama, naik di mora ke-2, turun di mora ke-3." },
+        kalimat:[
+          { jp:"今日は学校を休みます。", hl:"休み", romaji:"Kyou wa gakkou wo yasumimasu.", id:"Hari ini saya tidak masuk sekolah." },
+          { jp:"少し休みましょう。", hl:"休み", romaji:"Sukoshi yasumimashoo.", id:"Mari beristirahat sebentar." },
+          { jp:"体が悪いので休んでください。", hl:"休ん", romaji:"Karada ga warui node yasunde kudasai.", id:"Karena sakit, tolong beristirahat." }
+        ],
+        bunpou:[
+          { pattern:"〜を休みます", exp:"Tidak masuk ke suatu tempat/kegiatan", exJp:"学校を休みます。", exId:"Tidak masuk sekolah." },
+          { pattern:"〜ので〜ください", exp:"Karena (alasan), tolong (melakukan sesuatu)", exJp:"体が悪いので休んでください。", exId:"Karena sakit, tolong istirahat." }
+        ],
+        game:{ kotoba:"休む", meaning:"Istirahat", bpRef:"〜を休みます" }
+      },
+      {
+        kanji:"家", kana:"いえ", romaji:"ie",
+        meaning:"Rumah", desc:"Bangunan tempat tinggal; rumah",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["い","え"], pattern:["L","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama, naik di mora ke-2 dan tetap tinggi." },
+        kalimat:[
+          { jp:"私の家は学校の近くです。", hl:"家", romaji:"Watashi no ie wa gakkou no chikaku desu.", id:"Rumah saya dekat sekolah." },
+          { jp:"家に帰りましょう。", hl:"家", romaji:"Ie ni kaerimashoo.", id:"Mari pulang ke rumah." },
+          { jp:"家で勉強します。", hl:"家", romaji:"Ie de benkyou shimasu.", id:"Saya belajar di rumah." }
+        ],
+        bunpou:[
+          { pattern:"〜の家は〜の近くです", exp:"Menyatakan lokasi rumah seseorang", exJp:"私の家は学校の近くです。", exId:"Rumah saya dekat sekolah." },
+          { pattern:"家で〜します", exp:"Melakukan sesuatu di rumah; で menandai tempat aktivitas", exJp:"家で勉強します。", exId:"Belajar di rumah." }
+        ],
+        game:{ kotoba:"家", meaning:"Rumah", bpRef:"家で〜します" }
+      },
+      {
+        kanji:"部屋", kana:"へや", romaji:"heya",
+        meaning:"Kamar", desc:"Ruangan dalam sebuah rumah atau bangunan",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["へ","や"], pattern:["H","L"], type:"頭高型 (Atamadaka)", typeEn:"Head-High / Atamadaka", desc:"Nada tinggi di mora pertama (へ), turun di mora ke-2 (や)." },
+        kalimat:[
+          { jp:"私の部屋はとても狭いです。", hl:"部屋", romaji:"Watashi no heya wa totemo semai desu.", id:"Kamar saya sangat sempit." },
+          { jp:"部屋をきれいにしてください。", hl:"部屋", romaji:"Heya wo kirei ni shite kudasai.", id:"Tolong bersihkan kamar." },
+          { jp:"部屋の中で勉強します。", hl:"部屋", romaji:"Heya no naka de benkyou shimasu.", id:"Saya belajar di dalam kamar." }
+        ],
+        bunpou:[
+          { pattern:"〜をきれいにしてください", exp:"Tolong membuat sesuatu menjadi bersih/rapi", exJp:"部屋をきれいにしてください。", exId:"Tolong bersihkan kamar." },
+          { pattern:"〜の中で〜します", exp:"Melakukan sesuatu di dalam (tempat)", exJp:"部屋の中で勉強します。", exId:"Belajar di dalam kamar." }
+        ],
+        game:{ kotoba:"部屋", meaning:"Kamar", bpRef:"〜の中で〜します" }
+      },
+      {
+        kanji:"朝", kana:"あさ", romaji:"asa",
+        meaning:"Pagi", desc:"Waktu pagi hari; dari subuh hingga siang",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["あ","さ"], pattern:["L","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama, naik di mora ke-2 dan tetap tinggi." },
+        kalimat:[
+          { jp:"朝は早く起きます。", hl:"朝", romaji:"Asa wa hayaku okimasu.", id:"Di pagi hari saya bangun lebih awal." },
+          { jp:"今朝は寒いですね。", hl:"朝", romaji:"Kesa wa samui desu ne.", id:"Pagi ini dingin ya." },
+          { jp:"朝に公園を散歩します。", hl:"朝", romaji:"Asa ni kouen wo sanpo shimasu.", id:"Di pagi hari saya jalan-jalan di taman." }
+        ],
+        bunpou:[
+          { pattern:"朝は〜ます", exp:"Aktivitas di pagi hari", exJp:"朝は早く起きます。", exId:"Di pagi hari bangun awal." },
+          { pattern:"〜ですね", exp:"Mengkonfirmasi atau berbagi pendapat dengan lawan bicara", exJp:"寒いですね。", exId:"Dingin ya." }
+        ],
+        game:{ kotoba:"朝", meaning:"Pagi", bpRef:"朝は〜ます" }
+      },
+      {
+        kanji:"毎日", kana:"まいにち", romaji:"mainichi",
+        meaning:"Setiap Hari", desc:"Kata keterangan waktu: setiap hari, tiap hari",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["ま","い","に","ち"], pattern:["L","H","H","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama, naik mulai mora ke-2 dan tetap tinggi." },
+        kalimat:[
+          { jp:"毎日日本語を練習します。", hl:"毎日", romaji:"Mainichi nihongo wo renshuu shimasu.", id:"Saya berlatih bahasa Jepang setiap hari." },
+          { jp:"毎日同じことをします。", hl:"毎日", romaji:"Mainichi onaji koto wo shimasu.", id:"Setiap hari melakukan hal yang sama." },
+          { jp:"毎日元気ですか。", hl:"毎日", romaji:"Mainichi genki desu ka.", id:"Apakah setiap hari sehat?" }
+        ],
+        bunpou:[
+          { pattern:"毎日〜します", exp:"Melakukan sesuatu setiap hari; rutinitas", exJp:"毎日勉強します。", exId:"Belajar setiap hari." },
+          { pattern:"毎日〜ますか", exp:"Menanyakan apakah seseorang melakukan rutinitas tertentu", exJp:"毎日学校に行きますか。", exId:"Apakah pergi ke sekolah setiap hari?" }
+        ],
+        game:{ kotoba:"毎日", meaning:"Setiap Hari", bpRef:"毎日〜します" }
+      }
+    ]
+  },
+
+  shizen: {
+    label: "自然", labelId: "Alam & Lingkungan",
+    icon: "🌸", color: "#2D6A4F",
+    words: [
+      {
+        kanji:"空", kana:"そら", romaji:"sora",
+        meaning:"Langit", desc:"Ruang atmosfer di atas permukaan bumi; cakrawala",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["そ","ら"], pattern:["L","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama (そ), kemudian naik di mora ke-2 (ら) dan tetap tinggi." },
+        kalimat:[
+          { jp:"今日の空はとてもきれいです。", hl:"空", romaji:"Kyou no sora wa totemo kirei desu.", id:"Langit hari ini sangat indah." },
+          { jp:"青い空を見ると気持ちがいいです。", hl:"空", romaji:"Aoi sora wo miru to kimochi ga ii desu.", id:"Melihat langit biru terasa menyenangkan." },
+          { jp:"空に星がたくさんあります。", hl:"空", romaji:"Sora ni hoshi ga takusan arimasu.", id:"Ada banyak bintang di langit." }
+        ],
+        bunpou:[
+          { pattern:"〜はとても〜です", exp:"Menyatakan kualitas dengan penekanan 'sangat'", exJp:"空はとてもきれいです。", exId:"Langit sangat indah." },
+          { pattern:"〜にたくさんあります", exp:"Ada banyak sesuatu di suatu tempat", exJp:"空に星がたくさんあります。", exId:"Ada banyak bintang di langit." }
+        ],
+        game:{ kotoba:"空", meaning:"Langit", bpRef:"〜はとても〜です" }
+      },
+      {
+        kanji:"花", kana:"はな", romaji:"hana",
+        meaning:"Bunga", desc:"Bagian tumbuhan yang umumnya berwarna-warni dan harum",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["は","な"], pattern:["L","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama (は), naik di mora ke-2 (な) dan tetap tinggi." },
+        kalimat:[
+          { jp:"公園に花がたくさん咲いています。", hl:"花", romaji:"Kouen ni hana ga takusan saite imasu.", id:"Banyak bunga mekar di taman." },
+          { jp:"この花の名前は何ですか。", hl:"花", romaji:"Kono hana no namae wa nan desu ka.", id:"Nama bunga ini apa?" },
+          { jp:"友達に花をプレゼントしました。", hl:"花", romaji:"Tomodachi ni hana wo purezento shimashita.", id:"Saya memberikan bunga kepada teman." }
+        ],
+        bunpou:[
+          { pattern:"〜が〜ています", exp:"Menyatakan keadaan yang sedang berlangsung saat ini", exJp:"花が咲いています。", exId:"Bunga sedang mekar." },
+          { pattern:"〜の名前は何ですか", exp:"Menanyakan nama suatu benda atau orang", exJp:"この花の名前は何ですか。", exId:"Nama bunga ini apa?" }
+        ],
+        game:{ kotoba:"花", meaning:"Bunga", bpRef:"〜が〜ています" }
+      },
+      {
+        kanji:"山", kana:"やま", romaji:"yama",
+        meaning:"Gunung", desc:"Dataran tinggi berbentuk kerucut; gunung",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["や","ま"], pattern:["L","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama, naik di mora ke-2 dan tetap tinggi." },
+        kalimat:[
+          { jp:"富士山は日本で一番高い山です。", hl:"山", romaji:"Fujisan wa Nihon de ichiban takai yama desu.", id:"Gunung Fuji adalah gunung tertinggi di Jepang." },
+          { jp:"週末に山に登りました。", hl:"山", romaji:"Shuumatsu ni yama ni noborimashita.", id:"Saya mendaki gunung di akhir pekan." },
+          { jp:"あの山はきれいですね。", hl:"山", romaji:"Ano yama wa kirei desu ne.", id:"Gunung itu indah ya." }
+        ],
+        bunpou:[
+          { pattern:"〜は〜で一番〜いです", exp:"Menyatakan superlativ dalam suatu kategori", exJp:"富士山は日本で一番高い山です。", exId:"Fuji gunung tertinggi di Jepang." },
+          { pattern:"〜に登りました", exp:"Sudah mendaki ke suatu tempat", exJp:"山に登りました。", exId:"Sudah mendaki gunung." }
+        ],
+        game:{ kotoba:"山", meaning:"Gunung", bpRef:"〜は〜で一番〜です" }
+      },
+      {
+        kanji:"川", kana:"かわ", romaji:"kawa",
+        meaning:"Sungai", desc:"Aliran air tawar yang mengalir dari hulu ke muara",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["か","わ"], pattern:["L","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama, naik di mora ke-2 dan tetap tinggi." },
+        kalimat:[
+          { jp:"川の水はきれいです。", hl:"川", romaji:"Kawa no mizu wa kirei desu.", id:"Air sungai itu bersih." },
+          { jp:"川で魚を釣ります。", hl:"川", romaji:"Kawa de sakana wo tsurimasu.", id:"Saya memancing ikan di sungai." },
+          { jp:"この川はとても長いです。", hl:"川", romaji:"Kono kawa wa totemo nagai desu.", id:"Sungai ini sangat panjang." }
+        ],
+        bunpou:[
+          { pattern:"〜の水はきれいです", exp:"Menyatakan air di suatu tempat itu bersih", exJp:"川の水はきれいです。", exId:"Air sungai itu bersih." },
+          { pattern:"〜で〜を釣ります", exp:"Memancing sesuatu di suatu tempat", exJp:"川で魚を釣ります。", exId:"Memancing ikan di sungai." }
+        ],
+        game:{ kotoba:"川", meaning:"Sungai", bpRef:"〜の水はきれいです" }
+      },
+      {
+        kanji:"海", kana:"うみ", romaji:"umi",
+        meaning:"Laut", desc:"Perairan asin yang luas; samudra",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["う","み"], pattern:["L","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama, naik di mora ke-2 dan tetap tinggi." },
+        kalimat:[
+          { jp:"夏に海で泳ぎます。", hl:"海", romaji:"Natsu ni umi de oyogimasu.", id:"Saya berenang di laut saat musim panas." },
+          { jp:"海の色はきれいですね。", hl:"海", romaji:"Umi no iro wa kirei desu ne.", id:"Warna laut itu indah ya." },
+          { jp:"海に行きたいです。", hl:"海", romaji:"Umi ni ikitai desu.", id:"Saya ingin pergi ke laut." }
+        ],
+        bunpou:[
+          { pattern:"〜で泳ぎます", exp:"Berenang di suatu tempat", exJp:"海で泳ぎます。", exId:"Berenang di laut." },
+          { pattern:"〜に行きたいです", exp:"Ingin pergi ke suatu tempat", exJp:"海に行きたいです。", exId:"Ingin pergi ke laut." }
+        ],
+        game:{ kotoba:"海", meaning:"Laut", bpRef:"〜で泳ぎます" }
+      },
+      {
+        kanji:"木", kana:"き", romaji:"ki",
+        meaning:"Pohon", desc:"Tumbuhan berbatang keras dan besar; pohon",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["き"], pattern:["H"], type:"頭高型 (Atamadaka)", typeEn:"Head-High / Atamadaka", desc:"Satu mora, bernada tinggi. Partikel yang mengikuti bernada rendah." },
+        kalimat:[
+          { jp:"公園に大きい木がたくさんあります。", hl:"木", romaji:"Kouen ni ookii ki ga takusan arimasu.", id:"Ada banyak pohon besar di taman." },
+          { jp:"木の下で休みましょう。", hl:"木", romaji:"Ki no shita de yasumimashoo.", id:"Mari beristirahat di bawah pohon." },
+          { jp:"秋に木の葉が赤くなります。", hl:"木", romaji:"Aki ni ki no ha ga akaku narimasu.", id:"Di musim gugur daun pohon menjadi merah." }
+        ],
+        bunpou:[
+          { pattern:"〜の下で〜ましょう", exp:"Mari melakukan sesuatu di bawah (benda)", exJp:"木の下で休みましょう。", exId:"Mari istirahat di bawah pohon." },
+          { pattern:"〜が〜くなります", exp:"Sesuatu menjadi (adjektiva); perubahan keadaan", exJp:"葉が赤くなります。", exId:"Daun menjadi merah." }
+        ],
+        game:{ kotoba:"木", meaning:"Pohon", bpRef:"〜の下で〜ましょう" }
+      },
+      {
+        kanji:"太陽", kana:"たいよう", romaji:"taiyou",
+        meaning:"Matahari", desc:"Bintang pusat tata surya; sumber cahaya dan panas",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["た","い","よ","う"], pattern:["L","H","H","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama, naik mulai mora ke-2 dan tetap tinggi." },
+        kalimat:[
+          { jp:"今日は太陽がとても明るいです。", hl:"太陽", romaji:"Kyou wa taiyou ga totemo akarui desu.", id:"Hari ini mataharinya sangat cerah." },
+          { jp:"太陽は東から出ます。", hl:"太陽", romaji:"Taiyou wa higashi kara demasu.", id:"Matahari terbit dari timur." },
+          { jp:"太陽の光が強いです。", hl:"太陽", romaji:"Taiyou no hikari ga tsuyoi desu.", id:"Sinar matahari sangat kuat." }
+        ],
+        bunpou:[
+          { pattern:"〜は〜から出ます", exp:"Sesuatu keluar/terbit dari suatu arah/tempat", exJp:"太陽は東から出ます。", exId:"Matahari terbit dari timur." },
+          { pattern:"〜の光が〜いです", exp:"Cahaya/sinar (sesuatu) bersifat ...", exJp:"太陽の光が強いです。", exId:"Sinar matahari kuat." }
+        ],
+        game:{ kotoba:"太陽", meaning:"Matahari", bpRef:"〜は〜から出ます" }
+      },
+      {
+        kanji:"月", kana:"つき", romaji:"tsuki",
+        meaning:"Bulan", desc:"Satelit alam bumi; bulan di langit malam",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["つ","き"], pattern:["H","L"], type:"頭高型 (Atamadaka)", typeEn:"Head-High / Atamadaka", desc:"Nada tinggi di mora pertama (つ), turun di mora ke-2 (き)." },
+        kalimat:[
+          { jp:"今夜の月はとてもきれいです。", hl:"月", romaji:"Konya no tsuki wa totemo kirei desu.", id:"Bulan malam ini sangat indah." },
+          { jp:"月が空に出ています。", hl:"月", romaji:"Tsuki ga sora ni dete imasu.", id:"Bulan muncul di langit." },
+          { jp:"満月を見ました。", hl:"月", romaji:"Mangetsu wo mimashita.", id:"Saya melihat bulan purnama." }
+        ],
+        bunpou:[
+          { pattern:"〜が〜に出ています", exp:"Sesuatu muncul/keluar di suatu tempat (kondisi berlanjut)", exJp:"月が空に出ています。", exId:"Bulan muncul di langit." },
+          { pattern:"〜を見ました", exp:"Sudah melihat sesuatu", exJp:"満月を見ました。", exId:"Sudah melihat bulan purnama." }
+        ],
+        game:{ kotoba:"月", meaning:"Bulan", bpRef:"〜が〜に出ています" }
+      },
+      {
+        kanji:"雨", kana:"あめ", romaji:"ame",
+        meaning:"Hujan", desc:"Air yang jatuh dari awan; hujan",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["あ","め"], pattern:["L","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama, naik di mora ke-2 dan tetap tinggi." },
+        kalimat:[
+          { jp:"今日は雨が降っています。", hl:"雨", romaji:"Kyou wa ame ga futte imasu.", id:"Hari ini sedang hujan." },
+          { jp:"雨の日は家にいます。", hl:"雨", romaji:"Ame no hi wa ie ni imasu.", id:"Di hari hujan saya di rumah." },
+          { jp:"明日は雨が降りますか。", hl:"雨", romaji:"Ashita wa ame ga furimasu ka.", id:"Apakah besok akan hujan?" }
+        ],
+        bunpou:[
+          { pattern:"〜が降っています", exp:"Sedang turun (hujan/salju); keadaan yang berlanjut", exJp:"雨が降っています。", exId:"Sedang hujan." },
+          { pattern:"〜の日は〜います", exp:"Di hari (sesuatu), saya berada di (tempat)", exJp:"雨の日は家にいます。", exId:"Di hari hujan saya di rumah." }
+        ],
+        game:{ kotoba:"雨", meaning:"Hujan", bpRef:"〜が降っています" }
+      },
+      {
+        kanji:"風", kana:"かぜ", romaji:"kaze",
+        meaning:"Angin", desc:"Gerakan udara; angin",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["か","ぜ"], pattern:["H","L"], type:"頭高型 (Atamadaka)", typeEn:"Head-High / Atamadaka", desc:"Nada tinggi di mora pertama (か), turun di mora ke-2 (ぜ)." },
+        kalimat:[
+          { jp:"今日は風が強いです。", hl:"風", romaji:"Kyou wa kaze ga tsuyoi desu.", id:"Hari ini anginnya kencang." },
+          { jp:"涼しい風が吹いています。", hl:"風", romaji:"Suzushii kaze ga fuite imasu.", id:"Angin sejuk sedang berhembus." },
+          { jp:"風が吹くと寒いです。", hl:"風", romaji:"Kaze ga fuku to samui desu.", id:"Ketika angin berhembus, terasa dingin." }
+        ],
+        bunpou:[
+          { pattern:"〜が強いです", exp:"Sesuatu kuat/keras; が menandai subjek", exJp:"風が強いです。", exId:"Anginnya kencang." },
+          { pattern:"〜が吹いています", exp:"Angin sedang berhembus; kondisi berlanjut", exJp:"風が吹いています。", exId:"Angin sedang berhembus." }
+        ],
+        game:{ kotoba:"風", meaning:"Angin", bpRef:"〜が強いです" }
+      },
+      {
+        kanji:"森", kana:"もり", romaji:"mori",
+        meaning:"Hutan", desc:"Daerah dengan banyak pohon; hutan",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["も","り"], pattern:["H","L"], type:"頭高型 (Atamadaka)", typeEn:"Head-High / Atamadaka", desc:"Nada tinggi di mora pertama (も), turun di mora ke-2 (り)." },
+        kalimat:[
+          { jp:"森の中は静かです。", hl:"森", romaji:"Mori no naka wa shizuka desu.", id:"Di dalam hutan sangat sepi." },
+          { jp:"森には動物がたくさんいます。", hl:"森", romaji:"Mori ni wa doubutsu ga takusan imasu.", id:"Di hutan banyak hewan." },
+          { jp:"日曜日に森を散歩しました。", hl:"森", romaji:"Nichiyoubi ni mori wo sanpo shimashita.", id:"Saya berjalan-jalan di hutan hari Minggu." }
+        ],
+        bunpou:[
+          { pattern:"〜の中は〜です", exp:"Di dalam (tempat) bersifat ...", exJp:"森の中は静かです。", exId:"Di dalam hutan sepi." },
+          { pattern:"〜には〜がたくさんいます", exp:"Di (tempat) banyak terdapat (makhluk hidup)", exJp:"森には動物がたくさんいます。", exId:"Di hutan banyak hewan." }
+        ],
+        game:{ kotoba:"森", meaning:"Hutan", bpRef:"〜の中は〜です" }
+      },
+      {
+        kanji:"動物", kana:"どうぶつ", romaji:"doubutsu",
+        meaning:"Hewan", desc:"Makhluk hidup yang dapat bergerak; binatang",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["ど","う","ぶ","つ"], pattern:["L","H","H","L"], type:"中高型 (Nakadaka)", typeEn:"Middle-High / Nakadaka", desc:"Nada rendah di mora pertama, naik di mora ke-2 dan ke-3, turun di mora terakhir." },
+        kalimat:[
+          { jp:"動物園に動物を見に行きました。", hl:"動物", romaji:"Doubutsuen ni doubutsu wo mi ni ikimashita.", id:"Saya pergi ke kebun binatang untuk melihat hewan." },
+          { jp:"私の好きな動物は犬です。", hl:"動物", romaji:"Watashi no suki na doubutsu wa inu desu.", id:"Hewan kesukaan saya adalah anjing." },
+          { jp:"この動物は何ですか。", hl:"動物", romaji:"Kono doubutsu wa nan desu ka.", id:"Hewan ini apa?" }
+        ],
+        bunpou:[
+          { pattern:"〜を見に行きました", exp:"Pergi untuk melihat sesuatu", exJp:"動物を見に行きました。", exId:"Pergi untuk melihat hewan." },
+          { pattern:"私の好きな〜は〜です", exp:"Menyatakan hewan/benda kesukaan", exJp:"私の好きな動物は犬です。", exId:"Hewan kesukaan saya anjing." }
+        ],
+        game:{ kotoba:"動物", meaning:"Hewan", bpRef:"〜を見に行きました" }
+      },
+      {
+        kanji:"鳥", kana:"とり", romaji:"tori",
+        meaning:"Burung", desc:"Hewan berbulu yang umumnya bisa terbang",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["と","り"], pattern:["H","L"], type:"頭高型 (Atamadaka)", typeEn:"Head-High / Atamadaka", desc:"Nada tinggi di mora pertama (と), turun di mora ke-2 (り)." },
+        kalimat:[
+          { jp:"空に鳥がたくさん飛んでいます。", hl:"鳥", romaji:"Sora ni tori ga takusan tonde imasu.", id:"Banyak burung terbang di langit." },
+          { jp:"この鳥はきれいな声で鳴きます。", hl:"鳥", romaji:"Kono tori wa kirei na koe de nakimasu.", id:"Burung ini berkicau dengan suara yang indah." },
+          { jp:"公園で鳥を見ました。", hl:"鳥", romaji:"Kouen de tori wo mimashita.", id:"Saya melihat burung di taman." }
+        ],
+        bunpou:[
+          { pattern:"〜が〜で〜ています", exp:"Sesuatu sedang melakukan sesuatu di suatu tempat", exJp:"鳥が空で飛んでいます。", exId:"Burung sedang terbang di langit." },
+          { pattern:"〜できれいな〜", exp:"Menggunakan (sesuatu) untuk melakukan hal yang indah", exJp:"きれいな声で鳴きます。", exId:"Berkicau dengan suara indah." }
+        ],
+        game:{ kotoba:"鳥", meaning:"Burung", bpRef:"〜が〜で〜ています" }
+      }
+    ]
+  },
+
+  basho: {
+    label: "場所", labelId: "Tempat & Lokasi",
+    icon: "📍", color: "#7D3C98",
+    words: [
+      {
+        kanji:"駅", kana:"えき", romaji:"eki",
+        meaning:"Stasiun", desc:"Tempat pemberhentian kereta; stasiun kereta api",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["え","き"], pattern:["L","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama, naik di mora ke-2 dan tetap tinggi." },
+        kalimat:[
+          { jp:"駅まで歩いて十分かかります。", hl:"駅", romaji:"Eki made aruite juppun kakarimasu.", id:"Jalan kaki ke stasiun membutuhkan 10 menit." },
+          { jp:"駅で友達と会いました。", hl:"駅", romaji:"Eki de tomodachi to aimashita.", id:"Saya bertemu teman di stasiun." },
+          { jp:"この駅はとても大きいです。", hl:"駅", romaji:"Kono eki wa totemo ookii desu.", id:"Stasiun ini sangat besar." }
+        ],
+        bunpou:[
+          { pattern:"〜まで歩いて〜分かかります", exp:"Membutuhkan sekian menit berjalan kaki ke suatu tempat", exJp:"駅まで歩いて十分かかります。", exId:"Jalan kaki ke stasiun 10 menit." },
+          { pattern:"〜で〜と会いました", exp:"Bertemu seseorang di suatu tempat", exJp:"駅で友達と会いました。", exId:"Bertemu teman di stasiun." }
+        ],
+        game:{ kotoba:"駅", meaning:"Stasiun", bpRef:"〜まで〜分かかります" }
+      },
+      {
+        kanji:"図書館", kana:"としょかん", romaji:"toshokan",
+        meaning:"Perpustakaan", desc:"Tempat menyimpan dan meminjam buku; perpustakaan",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["と","し","ょ","か","ん"], pattern:["L","H","H","H","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama, naik mulai mora ke-2 dan tetap tinggi." },
+        kalimat:[
+          { jp:"図書館で本を借りました。", hl:"図書館", romaji:"Toshokan de hon wo karimashita.", id:"Saya meminjam buku di perpustakaan." },
+          { jp:"図書館の中は静かです。", hl:"図書館", romaji:"Toshokan no naka wa shizuka desu.", id:"Di dalam perpustakaan sangat sepi." },
+          { jp:"図書館は何時まで開いていますか。", hl:"図書館", romaji:"Toshokan wa nanji made aite imasu ka.", id:"Perpustakaan buka sampai jam berapa?" }
+        ],
+        bunpou:[
+          { pattern:"〜で本を借りました", exp:"Meminjam buku di suatu tempat", exJp:"図書館で本を借りました。", exId:"Meminjam buku di perpustakaan." },
+          { pattern:"〜は何時まで開いていますか", exp:"Menanyakan jam tutup suatu tempat", exJp:"図書館は何時まで開いていますか。", exId:"Perpustakaan buka sampai jam berapa?" }
+        ],
+        game:{ kotoba:"図書館", meaning:"Perpustakaan", bpRef:"〜で本を借りました" }
+      },
+      {
+        kanji:"病院", kana:"びょういん", romaji:"byouin",
+        meaning:"Rumah Sakit", desc:"Tempat merawat dan mengobati orang sakit",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["び","ょ","う","い","ん"], pattern:["L","H","H","H","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama, naik mulai mora ke-2 dan tetap tinggi." },
+        kalimat:[
+          { jp:"体が痛いので病院に行きます。", hl:"病院", romaji:"Karada ga itai node byouin ni ikimasu.", id:"Karena badan sakit, saya pergi ke rumah sakit." },
+          { jp:"病院はどこですか。", hl:"病院", romaji:"Byouin wa doko desu ka.", id:"Rumah sakit ada di mana?" },
+          { jp:"昨日病院に行きました。", hl:"病院", romaji:"Kinou byouin ni ikimashita.", id:"Kemarin saya pergi ke rumah sakit." }
+        ],
+        bunpou:[
+          { pattern:"〜ので〜に行きます", exp:"Pergi ke suatu tempat karena suatu alasan", exJp:"体が痛いので病院に行きます。", exId:"Karena sakit, pergi ke RS." },
+          { pattern:"〜はどこですか", exp:"Menanyakan lokasi suatu tempat", exJp:"病院はどこですか。", exId:"Rumah sakit ada di mana?" }
+        ],
+        game:{ kotoba:"病院", meaning:"Rumah Sakit", bpRef:"〜ので〜に行きます" }
+      },
+      {
+        kanji:"銀行", kana:"ぎんこう", romaji:"ginkou",
+        meaning:"Bank", desc:"Lembaga keuangan tempat menyimpan dan meminjam uang",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["ぎ","ん","こ","う"], pattern:["L","H","H","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama, naik mulai mora ke-2 dan tetap tinggi." },
+        kalimat:[
+          { jp:"銀行でお金を下ろしました。", hl:"銀行", romaji:"Ginkou de okane wo oroshimashita.", id:"Saya mengambil uang di bank." },
+          { jp:"この近くに銀行がありますか。", hl:"銀行", romaji:"Kono chikaku ni ginkou ga arimasu ka.", id:"Apakah ada bank di dekat sini?" },
+          { jp:"銀行は土曜日も開いています。", hl:"銀行", romaji:"Ginkou wa doyoubi mo aite imasu.", id:"Bank juga buka pada hari Sabtu." }
+        ],
+        bunpou:[
+          { pattern:"〜でお金を下ろしました", exp:"Mengambil/menarik uang di suatu tempat", exJp:"銀行でお金を下ろしました。", exId:"Mengambil uang di bank." },
+          { pattern:"この近くに〜がありますか", exp:"Menanyakan apakah ada sesuatu di dekat sini", exJp:"この近くに銀行がありますか。", exId:"Ada bank di dekat sini?" }
+        ],
+        game:{ kotoba:"銀行", meaning:"Bank", bpRef:"この近くに〜がありますか" }
+      },
+      {
+        kanji:"スーパー", kana:"スーパー", romaji:"suupaa",
+        meaning:"Supermarket", desc:"Toko swalayan besar yang menjual berbagai kebutuhan",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["ス","ー","パ","ー"], pattern:["L","H","H","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama, naik mulai mora ke-2 dan tetap tinggi." },
+        kalimat:[
+          { jp:"スーパーで野菜を買います。", hl:"スーパー", romaji:"Suupaa de yasai wo kaimasu.", id:"Saya membeli sayur di supermarket." },
+          { jp:"このスーパーは二十四時間開いています。", hl:"スーパー", romaji:"Kono suupaa wa nijuuyojikan aite imasu.", id:"Supermarket ini buka 24 jam." },
+          { jp:"スーパーまで一緒に行きませんか。", hl:"スーパー", romaji:"Suupaa made issho ni ikimasen ka.", id:"Mau pergi ke supermarket bersama?" }
+        ],
+        bunpou:[
+          { pattern:"〜で〜を買います", exp:"Membeli sesuatu di suatu tempat", exJp:"スーパーで野菜を買います。", exId:"Membeli sayur di supermarket." },
+          { pattern:"〜まで一緒に行きませんか", exp:"Ajakan pergi bersama ke suatu tempat", exJp:"スーパーまで一緒に行きませんか。", exId:"Mau ke supermarket bersama?" }
+        ],
+        game:{ kotoba:"スーパー", meaning:"Supermarket", bpRef:"〜で〜を買います" }
+      },
+      {
+        kanji:"コンビニ", kana:"コンビニ", romaji:"konbini",
+        meaning:"Minimarket", desc:"Toko serba ada yang buka 24 jam; convenience store",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["コ","ン","ビ","ニ"], pattern:["L","H","H","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama, naik mulai mora ke-2 dan tetap tinggi." },
+        kalimat:[
+          { jp:"コンビニでジュースを買いました。", hl:"コンビニ", romaji:"Konbini de juusu wo kaimashita.", id:"Saya membeli jus di minimarket." },
+          { jp:"コンビニは二十四時間開いています。", hl:"コンビニ", romaji:"Konbini wa nijuuyojikan aite imasu.", id:"Minimarket buka 24 jam." },
+          { jp:"学校の近くにコンビニがあります。", hl:"コンビニ", romaji:"Gakkou no chikaku ni konbini ga arimasu.", id:"Ada minimarket di dekat sekolah." }
+        ],
+        bunpou:[
+          { pattern:"〜は〜時間開いています", exp:"Menyatakan jam operasional suatu tempat", exJp:"コンビニは二十四時間開いています。", exId:"Minimarket buka 24 jam." },
+          { pattern:"〜の近くに〜があります", exp:"Ada sesuatu di dekat suatu tempat", exJp:"学校の近くにコンビニがあります。", exId:"Ada minimarket dekat sekolah." }
+        ],
+        game:{ kotoba:"コンビニ", meaning:"Minimarket", bpRef:"〜の近くに〜があります" }
+      },
+      {
+        kanji:"教室", kana:"きょうしつ", romaji:"kyoushitsu",
+        meaning:"Ruang Kelas", desc:"Ruangan tempat belajar mengajar di sekolah",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["き","ょ","う","し","つ"], pattern:["L","H","H","H","L"], type:"中高型 (Nakadaka)", typeEn:"Middle-High / Nakadaka", desc:"Nada rendah di mora pertama, naik mulai mora ke-2 hingga ke-4, turun di mora terakhir." },
+        kalimat:[
+          { jp:"教室に学生がたくさんいます。", hl:"教室", romaji:"Kyoushitsu ni gakusei ga takusan imasu.", id:"Di kelas banyak siswa." },
+          { jp:"教室の掃除をします。", hl:"教室", romaji:"Kyoushitsu no souji wo shimasu.", id:"Saya membersihkan kelas." },
+          { jp:"教室で日本語を勉強します。", hl:"教室", romaji:"Kyoushitsu de nihongo wo benkyou shimasu.", id:"Saya belajar bahasa Jepang di kelas." }
+        ],
+        bunpou:[
+          { pattern:"〜に〜がたくさんいます", exp:"Ada banyak (orang/hewan) di suatu tempat", exJp:"教室に学生がたくさんいます。", exId:"Di kelas banyak siswa." },
+          { pattern:"〜の掃除をします", exp:"Membersihkan suatu tempat/benda", exJp:"教室の掃除をします。", exId:"Membersihkan kelas." }
+        ],
+        game:{ kotoba:"教室", meaning:"Ruang Kelas", bpRef:"〜で日本語を勉強します" }
+      },
+      {
+        kanji:"ホテル", kana:"ホテル", romaji:"hoteru",
+        meaning:"Hotel", desc:"Tempat menginap berbayar; hotel",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["ホ","テ","ル"], pattern:["L","H","L"], type:"中高型 (Nakadaka)", typeEn:"Middle-High / Nakadaka", desc:"Nada rendah di mora pertama, naik di mora ke-2, turun di mora ke-3." },
+        kalimat:[
+          { jp:"このホテルはとても有名です。", hl:"ホテル", romaji:"Kono hoteru wa totemo yuumei desu.", id:"Hotel ini sangat terkenal." },
+          { jp:"ホテルに三日泊まりました。", hl:"ホテル", romaji:"Hoteru ni mikkakan tomarimashita.", id:"Saya menginap di hotel selama tiga hari." },
+          { jp:"ホテルの部屋はきれいです。", hl:"ホテル", romaji:"Hoteru no heya wa kirei desu.", id:"Kamar hotelnya bersih." }
+        ],
+        bunpou:[
+          { pattern:"〜に〜日泊まりました", exp:"Menginap di suatu tempat selama beberapa hari", exJp:"ホテルに三日泊まりました。", exId:"Menginap di hotel 3 hari." },
+          { pattern:"〜の部屋は〜です", exp:"Menyatakan kondisi kamar di suatu tempat", exJp:"ホテルの部屋はきれいです。", exId:"Kamar hotelnya bersih." }
+        ],
+        game:{ kotoba:"ホテル", meaning:"Hotel", bpRef:"〜に〜日泊まりました" }
+      },
+      {
+        kanji:"道", kana:"みち", romaji:"michi",
+        meaning:"Jalan", desc:"Jalur atau jalan yang dilalui orang; jalan",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["み","ち"], pattern:["H","L"], type:"頭高型 (Atamadaka)", typeEn:"Head-High / Atamadaka", desc:"Nada tinggi di mora pertama (み), turun di mora ke-2 (ち)." },
+        kalimat:[
+          { jp:"この道はどこに続いていますか。", hl:"道", romaji:"Kono michi wa doko ni tsuzuite imasu ka.", id:"Jalan ini menuju ke mana?" },
+          { jp:"道が混んでいます。", hl:"道", romaji:"Michi ga konde imasu.", id:"Jalannya macet." },
+          { jp:"道に迷いました。", hl:"道", romaji:"Michi ni mayoimashita.", id:"Saya tersesat di jalan." }
+        ],
+        bunpou:[
+          { pattern:"〜が混んでいます", exp:"Sesuatu sedang ramai/macet", exJp:"道が混んでいます。", exId:"Jalannya macet." },
+          { pattern:"〜に迷いました", exp:"Tersesat/kebingungan di suatu tempat", exJp:"道に迷いました。", exId:"Tersesat di jalan." }
+        ],
+        game:{ kotoba:"道", meaning:"Jalan", bpRef:"〜が混んでいます" }
+      },
+      {
+        kanji:"外国", kana:"がいこく", romaji:"gaikoku",
+        meaning:"Luar Negeri", desc:"Negara asing; luar negeri",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["が","い","こ","く"], pattern:["L","H","H","L"], type:"中高型 (Nakadaka)", typeEn:"Middle-High / Nakadaka", desc:"Nada rendah di mora pertama, naik di mora ke-2 dan ke-3, turun di mora terakhir." },
+        kalimat:[
+          { jp:"外国に行ったことがありますか。", hl:"外国", romaji:"Gaikoku ni itta koto ga arimasu ka.", id:"Apakah pernah pergi ke luar negeri?" },
+          { jp:"外国語を勉強しています。", hl:"外国", romaji:"Gaikokugo wo benkyou shite imasu.", id:"Saya sedang belajar bahasa asing." },
+          { jp:"外国の文化はおもしろいです。", hl:"外国", romaji:"Gaikoku no bunka wa omoshiroi desu.", id:"Budaya luar negeri itu menarik." }
+        ],
+        bunpou:[
+          { pattern:"〜に行ったことがありますか", exp:"Menanyakan apakah pernah pergi ke suatu tempat", exJp:"外国に行ったことがありますか。", exId:"Pernah ke luar negeri?" },
+          { pattern:"〜の文化はおもしろいです", exp:"Budaya (suatu tempat/hal) menarik", exJp:"外国の文化はおもしろいです。", exId:"Budaya luar negeri menarik." }
+        ],
+        game:{ kotoba:"外国", meaning:"Luar Negeri", bpRef:"〜に行ったことがありますか" }
+      },
+      {
+        kanji:"会社", kana:"かいしゃ", romaji:"kaisha",
+        meaning:"Perusahaan / Kantor", desc:"Tempat bekerja; badan usaha atau perusahaan",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["か","い","し","ゃ"], pattern:["L","H","H","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama, naik mulai mora ke-2 dan tetap tinggi." },
+        kalimat:[
+          { jp:"父は大きい会社で働いています。", hl:"会社", romaji:"Chichi wa ookii kaisha de hataraite imasu.", id:"Ayah bekerja di perusahaan besar." },
+          { jp:"会社まで電車で行きます。", hl:"会社", romaji:"Kaisha made densha de ikimasu.", id:"Saya pergi ke kantor naik kereta." },
+          { jp:"この会社は有名ですか。", hl:"会社", romaji:"Kono kaisha wa yuumei desu ka.", id:"Apakah perusahaan ini terkenal?" }
+        ],
+        bunpou:[
+          { pattern:"〜で働いています", exp:"Sedang bekerja di suatu tempat", exJp:"会社で働いています。", exId:"Bekerja di perusahaan." },
+          { pattern:"〜まで〜で行きます", exp:"Pergi ke suatu tempat menggunakan alat transportasi tertentu", exJp:"会社まで電車で行きます。", exId:"Pergi ke kantor naik kereta." }
+        ],
+        game:{ kotoba:"会社", meaning:"Perusahaan/Kantor", bpRef:"〜まで〜で行きます" }
+      },
+      {
+        kanji:"トイレ", kana:"トイレ", romaji:"toire",
+        meaning:"Toilet", desc:"Kamar kecil; kamar mandi; toilet",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["ト","イ","レ"], pattern:["L","H","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama, naik mulai mora ke-2 dan tetap tinggi." },
+        kalimat:[
+          { jp:"トイレはどこですか。", hl:"トイレ", romaji:"Toire wa doko desu ka.", id:"Di mana toiletnya?" },
+          { jp:"トイレを使ってもいいですか。", hl:"トイレ", romaji:"Toire wo tsukatte mo ii desu ka.", id:"Boleh saya menggunakan toilet?" },
+          { jp:"トイレはあちらです。", hl:"トイレ", romaji:"Toire wa achira desu.", id:"Toilet ada di sana." }
+        ],
+        bunpou:[
+          { pattern:"〜はどこですか", exp:"Menanyakan lokasi suatu tempat/benda", exJp:"トイレはどこですか。", exId:"Toilet ada di mana?" },
+          { pattern:"〜を使ってもいいですか", exp:"Meminta izin untuk menggunakan sesuatu", exJp:"トイレを使ってもいいですか。", exId:"Boleh pakai toilet?" }
+        ],
+        game:{ kotoba:"トイレ", meaning:"Toilet", bpRef:"〜はどこですか" }
+      }
+    ]
+  },
+
+  mono: {
+    label: "物", labelId: "Benda & Barang",
+    icon: "🎒", color: "#B7570B",
+    words: [
+      {
+        kanji:"本", kana:"ほん", romaji:"hon",
+        meaning:"Buku", desc:"Kumpulan halaman berisi tulisan atau gambar; buku",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["ほ","ん"], pattern:["H","L"], type:"頭高型 (Atamadaka)", typeEn:"Head-High / Atamadaka", desc:"Nada tinggi di mora pertama (ほ), turun di mora ke-2 (ん)." },
+        kalimat:[
+          { jp:"図書館で本を借りました。", hl:"本", romaji:"Toshokan de hon wo karimashita.", id:"Saya meminjam buku di perpustakaan." },
+          { jp:"この本はとてもおもしろいです。", hl:"本", romaji:"Kono hon wa totemo omoshiroi desu.", id:"Buku ini sangat menarik." },
+          { jp:"本を読むのが好きです。", hl:"本", romaji:"Hon wo yomu no ga suki desu.", id:"Saya suka membaca buku." }
+        ],
+        bunpou:[
+          { pattern:"〜を借りました", exp:"Sudah meminjam sesuatu", exJp:"本を借りました。", exId:"Sudah meminjam buku." },
+          { pattern:"〜のが好きです", exp:"Suka melakukan sesuatu; の nominalisasi verba", exJp:"本を読むのが好きです。", exId:"Suka membaca buku." }
+        ],
+        game:{ kotoba:"本", meaning:"Buku", bpRef:"〜を読むのが好きです" }
+      },
+      {
+        kanji:"かばん", kana:"かばん", romaji:"kaban",
+        meaning:"Tas", desc:"Wadah untuk membawa barang; tas",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["か","ば","ん"], pattern:["L","H","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama, naik mulai mora ke-2 dan tetap tinggi." },
+        kalimat:[
+          { jp:"このかばんはとても重いです。", hl:"かばん", romaji:"Kono kaban wa totemo omoi desu.", id:"Tas ini sangat berat." },
+          { jp:"かばんの中に本があります。", hl:"かばん", romaji:"Kaban no naka ni hon ga arimasu.", id:"Ada buku di dalam tas." },
+          { jp:"新しいかばんを買いました。", hl:"かばん", romaji:"Atarashii kaban wo kaimashita.", id:"Saya membeli tas baru." }
+        ],
+        bunpou:[
+          { pattern:"〜の中に〜があります", exp:"Ada sesuatu (benda) di dalam suatu wadah", exJp:"かばんの中に本があります。", exId:"Ada buku di dalam tas." },
+          { pattern:"新しい〜を買いました", exp:"Membeli sesuatu yang baru", exJp:"新しいかばんを買いました。", exId:"Membeli tas baru." }
+        ],
+        game:{ kotoba:"かばん", meaning:"Tas", bpRef:"〜の中に〜があります" }
+      },
+      {
+        kanji:"財布", kana:"さいふ", romaji:"saifu",
+        meaning:"Dompet", desc:"Tempat menyimpan uang dan kartu; dompet",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["さ","い","ふ"], pattern:["L","H","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama, naik mulai mora ke-2 dan tetap tinggi." },
+        kalimat:[
+          { jp:"財布を忘れました。", hl:"財布", romaji:"Saifu wo wasuremashita.", id:"Saya lupa membawa dompet." },
+          { jp:"財布の中にお金がありません。", hl:"財布", romaji:"Saifu no naka ni okane ga arimasen.", id:"Di dalam dompet tidak ada uang." },
+          { jp:"新しい財布を買いたいです。", hl:"財布", romaji:"Atarashii saifu wo kaitai desu.", id:"Saya ingin membeli dompet baru." }
+        ],
+        bunpou:[
+          { pattern:"〜を忘れました", exp:"Sudah lupa/tertinggal sesuatu", exJp:"財布を忘れました。", exId:"Lupa membawa dompet." },
+          { pattern:"〜の中に〜がありません", exp:"Tidak ada sesuatu (benda) di dalam suatu wadah", exJp:"財布の中にお金がありません。", exId:"Tidak ada uang di dompet." }
+        ],
+        game:{ kotoba:"財布", meaning:"Dompet", bpRef:"〜を忘れました" }
+      },
+      {
+        kanji:"携帯", kana:"けいたい", romaji:"keitai",
+        meaning:"HP / Ponsel", desc:"Telepon genggam; handphone",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["け","い","た","い"], pattern:["L","H","H","L"], type:"中高型 (Nakadaka)", typeEn:"Middle-High / Nakadaka", desc:"Nada rendah di mora pertama, naik di mora ke-2 dan ke-3, turun di mora terakhir." },
+        kalimat:[
+          { jp:"携帯を忘れて家に帰りました。", hl:"携帯", romaji:"Keitai wo wasurete ie ni kaerimashita.", id:"Saya kembali ke rumah karena lupa HP." },
+          { jp:"携帯で写真を撮りました。", hl:"携帯", romaji:"Keitai de shashin wo torimashita.", id:"Saya mengambil foto dengan HP." },
+          { jp:"授業中に携帯を使わないでください。", hl:"携帯", romaji:"Jugyouchuu ni keitai wo tsukawanai de kudasai.", id:"Tolong jangan menggunakan HP saat pelajaran." }
+        ],
+        bunpou:[
+          { pattern:"〜で写真を撮りました", exp:"Mengambil foto menggunakan sesuatu", exJp:"携帯で写真を撮りました。", exId:"Mengambil foto dengan HP." },
+          { pattern:"〜を使わないでください", exp:"Tolong jangan menggunakan sesuatu", exJp:"携帯を使わないでください。", exId:"Tolong jangan pakai HP." }
+        ],
+        game:{ kotoba:"携帯", meaning:"HP / Ponsel", bpRef:"〜で写真を撮りました" }
+      },
+      {
+        kanji:"時計", kana:"とけい", romaji:"tokei",
+        meaning:"Jam", desc:"Alat penunjuk waktu; jam tangan atau jam dinding",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["と","け","い"], pattern:["L","H","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama, naik mulai mora ke-2 dan tetap tinggi." },
+        kalimat:[
+          { jp:"この時計は正確ですか。", hl:"時計", romaji:"Kono tokei wa seikaku desu ka.", id:"Apakah jam ini akurat?" },
+          { jp:"誕生日に時計をもらいました。", hl:"時計", romaji:"Tanjoubi ni tokei wo moraimashita.", id:"Saya mendapat jam di hari ulang tahun." },
+          { jp:"時計を見てください。", hl:"時計", romaji:"Tokei wo mite kudasai.", id:"Tolong lihat jamnya." }
+        ],
+        bunpou:[
+          { pattern:"〜に〜をもらいました", exp:"Menerima sesuatu pada suatu kesempatan", exJp:"誕生日に時計をもらいました。", exId:"Mendapat jam di ulang tahun." },
+          { pattern:"〜を見てください", exp:"Tolong lihat/periksa sesuatu", exJp:"時計を見てください。", exId:"Tolong lihat jamnya." }
+        ],
+        game:{ kotoba:"時計", meaning:"Jam", bpRef:"〜に〜をもらいました" }
+      },
+      {
+        kanji:"服", kana:"ふく", romaji:"fuku",
+        meaning:"Pakaian", desc:"Baju dan celana; pakaian yang dikenakan",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["ふ","く"], pattern:["H","L"], type:"頭高型 (Atamadaka)", typeEn:"Head-High / Atamadaka", desc:"Nada tinggi di mora pertama (ふ), turun di mora ke-2 (く)." },
+        kalimat:[
+          { jp:"新しい服を買いに行きます。", hl:"服", romaji:"Atarashii fuku wo kai ni ikimasu.", id:"Saya pergi membeli pakaian baru." },
+          { jp:"この服はどこで買いましたか。", hl:"服", romaji:"Kono fuku wa doko de kaimashita ka.", id:"Pakaian ini beli di mana?" },
+          { jp:"今日は黒い服を着ています。", hl:"服", romaji:"Kyou wa kuroi fuku wo kite imasu.", id:"Hari ini saya mengenakan pakaian hitam." }
+        ],
+        bunpou:[
+          { pattern:"〜を買いに行きます", exp:"Pergi untuk membeli sesuatu", exJp:"服を買いに行きます。", exId:"Pergi membeli pakaian." },
+          { pattern:"〜を着ています", exp:"Sedang mengenakan pakaian tertentu", exJp:"黒い服を着ています。", exId:"Mengenakan pakaian hitam." }
+        ],
+        game:{ kotoba:"服", meaning:"Pakaian", bpRef:"〜を買いに行きます" }
+      },
+      {
+        kanji:"靴", kana:"くつ", romaji:"kutsu",
+        meaning:"Sepatu", desc:"Alas kaki yang dikenakan; sepatu",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["く","つ"], pattern:["H","L"], type:"頭高型 (Atamadaka)", typeEn:"Head-High / Atamadaka", desc:"Nada tinggi di mora pertama (く), turun di mora ke-2 (つ)." },
+        kalimat:[
+          { jp:"靴を脱いでください。", hl:"靴", romaji:"Kutsu wo nuide kudasai.", id:"Tolong lepas sepatunya." },
+          { jp:"新しい靴を履いています。", hl:"靴", romaji:"Atarashii kutsu wo haite imasu.", id:"Saya memakai sepatu baru." },
+          { jp:"この靴はとても歩きやすいです。", hl:"靴", romaji:"Kono kutsu wa totemo arukiyasui desu.", id:"Sepatu ini sangat nyaman untuk berjalan." }
+        ],
+        bunpou:[
+          { pattern:"〜を脱いでください", exp:"Tolong melepas sesuatu (pakaian/alas kaki)", exJp:"靴を脱いでください。", exId:"Tolong lepas sepatunya." },
+          { pattern:"〜を履いています", exp:"Sedang mengenakan alas kaki tertentu", exJp:"新しい靴を履いています。", exId:"Memakai sepatu baru." }
+        ],
+        game:{ kotoba:"靴", meaning:"Sepatu", bpRef:"〜を脱いでください" }
+      },
+      {
+        kanji:"傘", kana:"かさ", romaji:"kasa",
+        meaning:"Payung", desc:"Alat pelindung dari hujan atau terik matahari; payung",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["か","さ"], pattern:["L","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama, naik di mora ke-2 dan tetap tinggi." },
+        kalimat:[
+          { jp:"雨が降るので傘を持ってきてください。", hl:"傘", romaji:"Ame ga furu node kasa wo motte kite kudasai.", id:"Karena akan hujan, tolong bawa payung." },
+          { jp:"傘を忘れました。", hl:"傘", romaji:"Kasa wo wasuremashita.", id:"Saya lupa membawa payung." },
+          { jp:"傘を貸してください。", hl:"傘", romaji:"Kasa wo kashite kudasai.", id:"Tolong pinjamkan payung." }
+        ],
+        bunpou:[
+          { pattern:"〜ので〜を持ってきてください", exp:"Karena (alasan), tolong bawa (benda)", exJp:"雨が降るので傘を持ってきてください。", exId:"Karena hujan, bawa payung." },
+          { pattern:"〜を貸してください", exp:"Tolong pinjamkan sesuatu", exJp:"傘を貸してください。", exId:"Tolong pinjamkan payung." }
+        ],
+        game:{ kotoba:"傘", meaning:"Payung", bpRef:"〜を貸してください" }
+      },
+      {
+        kanji:"鍵", kana:"かぎ", romaji:"kagi",
+        meaning:"Kunci", desc:"Alat untuk mengunci dan membuka pintu; kunci",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["か","ぎ"], pattern:["H","L"], type:"頭高型 (Atamadaka)", typeEn:"Head-High / Atamadaka", desc:"Nada tinggi di mora pertama (か), turun di mora ke-2 (ぎ)." },
+        kalimat:[
+          { jp:"鍵をなくしました。", hl:"鍵", romaji:"Kagi wo nakushimashita.", id:"Saya kehilangan kunci." },
+          { jp:"鍵を掛けてください。", hl:"鍵", romaji:"Kagi wo kakete kudasai.", id:"Tolong kunci pintunya." },
+          { jp:"鍵はどこですか。", hl:"鍵", romaji:"Kagi wa doko desu ka.", id:"Kuncinya ada di mana?" }
+        ],
+        bunpou:[
+          { pattern:"〜をなくしました", exp:"Kehilangan sesuatu", exJp:"鍵をなくしました。", exId:"Kehilangan kunci." },
+          { pattern:"〜を掛けてください", exp:"Tolong kunci/pasang sesuatu", exJp:"鍵を掛けてください。", exId:"Tolong kunci pintunya." }
+        ],
+        game:{ kotoba:"鍵", meaning:"Kunci", bpRef:"〜をなくしました" }
+      },
+      {
+        kanji:"机", kana:"つくえ", romaji:"tsukue",
+        meaning:"Meja", desc:"Furnitur tempat belajar atau bekerja; meja",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["つ","く","え"], pattern:["L","H","H"], type:"平板型 (Heiban)", typeEn:"Flat / Heiban", desc:"Nada rendah di mora pertama, naik mulai mora ke-2 dan tetap tinggi." },
+        kalimat:[
+          { jp:"机の上に本があります。", hl:"机", romaji:"Tsukue no ue ni hon ga arimasu.", id:"Ada buku di atas meja." },
+          { jp:"机を片付けてください。", hl:"机", romaji:"Tsukue wo katazukete kudasai.", id:"Tolong bereskan mejanya." },
+          { jp:"この机はとても大きいです。", hl:"机", romaji:"Kono tsukue wa totemo ookii desu.", id:"Meja ini sangat besar." }
+        ],
+        bunpou:[
+          { pattern:"〜の上に〜があります", exp:"Ada sesuatu (benda) di atas suatu tempat", exJp:"机の上に本があります。", exId:"Ada buku di atas meja." },
+          { pattern:"〜を片付けてください", exp:"Tolong bereskan/rapikan sesuatu", exJp:"机を片付けてください。", exId:"Tolong bereskan meja." }
+        ],
+        game:{ kotoba:"机", meaning:"Meja", bpRef:"〜の上に〜があります" }
+      },
+      {
+        kanji:"椅子", kana:"いす", romaji:"isu",
+        meaning:"Kursi", desc:"Furnitur tempat duduk; kursi",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["い","す"], pattern:["H","L"], type:"頭高型 (Atamadaka)", typeEn:"Head-High / Atamadaka", desc:"Nada tinggi di mora pertama (い), turun di mora ke-2 (す)." },
+        kalimat:[
+          { jp:"椅子に座ってください。", hl:"椅子", romaji:"Isu ni suwatte kudasai.", id:"Tolong duduk di kursi." },
+          { jp:"この椅子はとても座りやすいです。", hl:"椅子", romaji:"Kono isu wa totemo suwari yasui desu.", id:"Kursi ini sangat nyaman untuk duduk." },
+          { jp:"椅子の数が足りません。", hl:"椅子", romaji:"Isu no kazu ga tarimasen.", id:"Jumlah kursinya tidak cukup." }
+        ],
+        bunpou:[
+          { pattern:"〜に座ってください", exp:"Tolong duduk di suatu tempat", exJp:"椅子に座ってください。", exId:"Tolong duduk di kursi." },
+          { pattern:"〜の数が足りません", exp:"Jumlah (benda) tidak mencukupi", exJp:"椅子の数が足りません。", exId:"Jumlah kursi tidak cukup." }
+        ],
+        game:{ kotoba:"椅子", meaning:"Kursi", bpRef:"〜に座ってください" }
+      },
+      {
+        kanji:"ペン", kana:"ペン", romaji:"pen",
+        meaning:"Pulpen", desc:"Alat tulis berisi tinta; pulpen/pena",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["ペ","ン"], pattern:["H","L"], type:"頭高型 (Atamadaka)", typeEn:"Head-High / Atamadaka", desc:"Nada tinggi di mora pertama (ペ), turun di mora ke-2 (ン)." },
+        kalimat:[
+          { jp:"ペンを貸してください。", hl:"ペン", romaji:"Pen wo kashite kudasai.", id:"Tolong pinjamkan pulpen." },
+          { jp:"このペンで書いてください。", hl:"ペン", romaji:"Kono pen de kaite kudasai.", id:"Tolong tulis dengan pulpen ini." },
+          { jp:"ペンがありません。", hl:"ペン", romaji:"Pen ga arimasen.", id:"Tidak ada pulpen." }
+        ],
+        bunpou:[
+          { pattern:"〜を貸してください", exp:"Tolong pinjamkan sesuatu", exJp:"ペンを貸してください。", exId:"Tolong pinjamkan pulpen." },
+          { pattern:"〜で書いてください", exp:"Tolong tulis menggunakan sesuatu", exJp:"ペンで書いてください。", exId:"Tolong tulis dengan pulpen." }
+        ],
+        game:{ kotoba:"ペン", meaning:"Pulpen", bpRef:"〜を貸してください" }
+      },
+      {
+        kanji:"カメラ", kana:"カメラ", romaji:"kamera",
+        meaning:"Kamera", desc:"Alat untuk mengambil foto atau video; kamera",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{ morae:["カ","メ","ラ"], pattern:["L","H","L"], type:"中高型 (Nakadaka)", typeEn:"Middle-High / Nakadaka", desc:"Nada rendah di mora pertama, naik di mora ke-2, turun di mora ke-3." },
+        kalimat:[
+          { jp:"カメラで山の写真を撮りました。", hl:"カメラ", romaji:"Kamera de yama no shashin wo torimashita.", id:"Saya mengambil foto gunung dengan kamera." },
+          { jp:"このカメラはとても高いです。", hl:"カメラ", romaji:"Kono kamera wa totemo takai desu.", id:"Kamera ini sangat mahal." },
+          { jp:"カメラを忘れないでください。", hl:"カメラ", romaji:"Kamera wo wasurenai de kudasai.", id:"Tolong jangan lupa kameranya." }
+        ],
+        bunpou:[
+          { pattern:"〜で〜の写真を撮りました", exp:"Mengambil foto (objek) menggunakan (alat)", exJp:"カメラで山の写真を撮りました。", exId:"Foto gunung dengan kamera." },
+          { pattern:"〜を忘れないでください", exp:"Tolong jangan lupa (membawa) sesuatu", exJp:"カメラを忘れないでください。", exId:"Tolong jangan lupa kamera." }
+        ],
+        game:{ kotoba:"カメラ", meaning:"Kamera", bpRef:"〜で写真を撮りました" }
+      }
+    ]
+  }
+};
+
+// ════════════════════════════════════════
+//  CONSTANTS & STATE
+// ════════════════════════════════════════
+const GURU_NIM  = 'Pengajar';
+const GURU_PASS = 'Kyoushi01';
+
+let state = {
+  currentTema: null,
+  currentWordIdx: 0,
+  gameWordIdx: 0,
+  gameFromTema: null,
+  gameScore: { correct: 0, wrong: 0 },
+  isChecking: false,
+  pendingGameTema: null,
+  pendingGameWordIdx: null,
+  currentStudentName: null,
+  guruLoggedIn: false,
+  scoreFilter: 'semua'
+};
+
+// ════════════════════════════════════════
+//  PAGE ROUTING
+// ════════════════════════════════════════
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ════════════════════════════════════════
+//  HOME — BUILD TEMA GRID
+// ════════════════════════════════════════
+function buildHome() {
+  const grid = document.getElementById('temaGrid');
+  grid.innerHTML = '';
+  Object.entries(DB).forEach(([key, tema]) => {
+    const card = document.createElement('div');
+    card.className = 'tema-card';
+    card.style.setProperty('--tema-color', tema.color);
+    card.innerHTML = `
+      <span class="tema-icon">${tema.icon}</span>
+      <span class="tema-jp">${tema.label}</span>
+      <span class="tema-id">${tema.labelId}</span>
+      <span class="tema-count">▸ ${tema.words.length} kotoba tersedia</span>
+    `;
+    card.onclick = () => openTema(key);
+    grid.appendChild(card);
+  });
+}
+
+function openTema(temaKey) {
+  state.currentTema = temaKey;
+  state.currentWordIdx = 0;
+  renderDetail();
+  showPage('detail');
+}
+
+// ════════════════════════════════════════
+//  RENDER DETAIL PAGE
+// ════════════════════════════════════════
+function renderDetail() {
+  const tema = DB[state.currentTema];
+  const word = tema.words[state.currentWordIdx];
+  const total = tema.words.length;
+  const idx = state.currentWordIdx;
+
+  document.getElementById('headerTema').textContent = `${tema.label} — ${word.kanji}`;
+  const page = document.getElementById('page-detail');
+  page.className = 'page active fade-in';
+
+  const bc = `<div class="breadcrumb">
+    <a onclick="showPage('home')">ホーム</a>
+    <span class="breadcrumb-sep">/</span>
+    <a onclick="openTema('${state.currentTema}')">${tema.label}</a>
+    <span class="breadcrumb-sep">/</span>
+    <span>${word.kanji}</span>
+  </div>`;
+
+  const pills = tema.words.map((w, i) =>
+    `<div class="word-nav-pill${i===idx?' active':''}" onclick="jumpWord(${i})">${w.kanji}</div>`
+  ).join('');
+
+  const moraHTML = word.hatsuon.morae.map((m, i) => {
+    const cls = word.hatsuon.pattern[i] === 'H' ? 'high' : 'low';
+    const arrow = word.hatsuon.pattern[i] === 'H' ? '↑' : '↓';
+    return `<div class="mora-unit"><div class="mora-box ${cls}">${m}</div><div class="mora-arrow ${cls}">${arrow}</div></div>`;
+  }).join('');
+
+  const kalimatHTML = word.kalimat.map(k => {
+    const jpHL = k.jp.replaceAll(k.hl, `<span class="hl">${k.hl}</span>`);
+    return `<div class="kalimat-card" style="border-left-color:${tema.color}">
+      <div class="kalimat-jp">${jpHL}</div>
+      <div class="kalimat-romaji">${k.romaji}</div>
+      <div class="kalimat-id">${k.id}</div>
+    </div>`;
+  }).join('');
+
+  const bpHTML = word.bunpou.map(b => `
+    <div class="bunpou-item">
+      <div class="bp-pattern">${b.pattern}</div>
+      <div class="bp-exp">${b.exp}</div>
+      <div class="bp-ex-jp">${b.exJp}</div>
+      <div class="bp-ex-id">${b.exId}</div>
+    </div>
+  `).join('');
+
+  const dots = Array.from({length:total}, (_,i) =>
+    `<div class="nav-dot${i===idx?' active':''}" onclick="jumpWord(${i})"></div>`
+  ).join('');
+
+  page.innerHTML = `${bc}<div class="word-nav-strip">${pills}</div>
+
+  <div class="kanji-hero" data-bg="${word.kanji}">
+    <div class="kanji-hero-top">
+      <div class="kanji-main-block">
+        <div class="section-label" style="color:rgba(247,243,236,.5)">— ${tema.icon} ${tema.label}</div>
+        <div class="kanji-display">${word.kanji}</div>
+        <div class="kanji-furigana">${word.kana}</div>
+        <div class="kanji-romaji">${word.romaji}</div>
+        <div class="kanji-meaning">
+          <span class="meaning-id-text">${word.meaning}</span>
+          <span class="meaning-desc">${word.desc}</span>
+        </div>
+        <div class="kanji-tags">
+          <span class="tag tag-jlpt">${word.jlpt}</span>
+          <span class="tag tag-hinshi">${word.hinshi}</span>
+          <span class="tag tag-tema">${tema.labelId}</span>
+        </div>
+      </div>
+      <button class="btn-audio" onclick="speakWord('${word.kana}')" title="Dengarkan pengucapan">
+        <div class="audio-ripple"></div>
+        <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="hatsuon-card">
+    <div class="card-header">
+      <div class="card-icon" style="background:rgba(192,57,43,.1)">🔊</div>
+      <div><div class="card-title">Hatsuon — 発音</div><div class="card-sub">Cara pengucapan dan aksen nada (ピッチアクセント)</div></div>
+    </div>
+    <div class="pitch-legend">
+      <span><span class="legend-dot" style="background:var(--vermil)"></span>Tinggi (高)</span>
+      <span><span class="legend-dot" style="background:var(--moss)"></span>Rendah (低)</span>
+    </div>
+    <div class="mora-row">${moraHTML}</div>
+    <div class="pitch-type-badge">${word.hatsuon.type}</div>
+    <div class="pitch-desc">${word.hatsuon.desc}</div>
+  </div>
+
+  <div class="card-header" style="margin-bottom:.8rem">
+    <div class="card-icon" style="background:rgba(27,58,92,.08)">💬</div>
+    <div><div class="card-title">Contoh Kalimat — 例文</div><div class="card-sub">Klik tombol 🔊 untuk mendengar pengucapan</div></div>
+  </div>
+  <div class="kalimat-list">${kalimatHTML}</div>
+
+  <div class="bunpou-wrap">
+    <div class="card-header">
+      <div class="card-icon" style="background:rgba(255,255,255,.12)">📖</div>
+      <div><div class="card-title">Bunpou Dasar — 文法</div><div class="card-sub">Pola tata bahasa untuk menyusun kalimat</div></div>
+    </div>
+    <div class="bunpou-grid">${bpHTML}</div>
+  </div>
+
+  <div class="game-banner" onclick="requestOpenGame('${state.currentTema}', ${idx})">
+    <div>
+      <h3>✏️ Latihan Menulis Kalimat</h3>
+      <p>Gunakan kotoba <strong>${word.kanji}</strong> untuk membuat kalimatmu sendiri! Kalimatmu akan dikoreksi dan diberi masukan.</p>
+    </div>
+    <div class="game-banner-img">🖊️</div>
+  </div>
+
+  <div class="card-nav-bar">
+    <button class="btn-nav" onclick="navWord(-1)" ${idx===0?'disabled':''}>← Sebelumnya</button>
+    <div style="text-align:center">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:.75rem;color:#888;margin-bottom:.4rem">${idx+1} / ${total}</div>
+      <div class="nav-dots">${dots}</div>
+    </div>
+    <button class="btn-nav" onclick="navWord(1)" ${idx===total-1?'disabled':''}>Berikutnya →</button>
+  </div>`;
+}
+
+function jumpWord(idx) {
+  state.currentWordIdx = idx;
+  renderDetail();
+  document.getElementById('page-detail').scrollIntoView({behavior:'smooth'});
+}
+
+function navWord(dir) {
+  const tema = DB[state.currentTema];
+  const newIdx = Math.max(0, Math.min(tema.words.length-1, state.currentWordIdx+dir));
+  state.currentWordIdx = newIdx;
+  renderDetail();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+
+
+// ════════════════════════════════════════
+//  AUDIO
+// ════════════════════════════════════════
+function speakWord(kana) {
+  if (!window.speechSynthesis) return;
+  const u = new SpeechSynthesisUtterance(kana);
+  u.lang = 'ja-JP'; u.rate = 0.82; u.pitch = 1.05;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+
+
+
+// ════════════════════════════════════════
+//  MODAL NAMA SISWA
+// ════════════════════════════════════════
+function requestOpenGame(temaKey, wordIdx) {
+  state.pendingGameTema = temaKey;
+  state.pendingGameWordIdx = wordIdx;
+  // If student name already set for this session, skip modal
+  if (state.currentStudentName) {
+    openGame(temaKey, wordIdx);
+    return;
+  }
+  document.getElementById('inputNama').value = '';
+  document.getElementById('errNama').classList.remove('show');
+  document.getElementById('modalNama').classList.remove('hidden');
+  setTimeout(() => document.getElementById('inputNama').focus(), 100);
+}
+
+function confirmNamaSiswa() {
+  const nama = document.getElementById('inputNama').value.trim();
+  if (!nama) {
+    document.getElementById('errNama').classList.add('show');
+    return;
+  }
+  state.currentStudentName = nama;
+  document.getElementById('modalNama').classList.add('hidden');
+  openGame(state.pendingGameTema, state.pendingGameWordIdx);
+}
+
+function cancelModalNama() {
+  document.getElementById('modalNama').classList.add('hidden');
+}
+
+
+
+// ════════════════════════════════════════
+//  GURU LOGIN MODAL
+// ════════════════════════════════════════
+function openGuruPanel() {
+  if (state.guruLoggedIn) {
+    renderGuruPage();
+    showPage('guru');
+    return;
+  }
+  document.getElementById('inputNim').value = '';
+  document.getElementById('inputPass').value = '';
+  document.getElementById('errGuru').classList.remove('show');
+  document.getElementById('modalGuru').classList.remove('hidden');
+  setTimeout(() => document.getElementById('inputNim').focus(), 100);
+}
+
+function loginGuru() {
+  const nim  = document.getElementById('inputNim').value.trim();
+  const pass = document.getElementById('inputPass').value;
+  if (nim === GURU_NIM && pass === GURU_PASS) {
+    state.guruLoggedIn = true;
+    document.getElementById('modalGuru').classList.add('hidden');
+    renderGuruPage();
+    showPage('guru');
+  } else {
+    document.getElementById('errGuru').classList.add('show');
+  }
+}
+
+function cancelModalGuru() {
+  document.getElementById('modalGuru').classList.add('hidden');
+}
+
+function logoutGuru() {
+  state.guruLoggedIn = false;
+  showPage('home');
+}
+
+
+
+// ════════════════════════════════════════
+//  SCORE STORAGE
+// ════════════════════════════════════════
+function saveScore(nama, temaKey, wordKanji, correct, wrong) {
+  const scores = getScores();
+  const total  = correct + wrong;
+  const pct    = total > 0 ? Math.round((correct / total) * 100) : 0;
+  scores.push({
+    nama, temaKey, wordKanji, correct, wrong, pct,
+    time: new Date().toLocaleString('id-ID', { dateStyle:'short', timeStyle:'short' })
+  });
+  localStorage.setItem('kotoba_scores', JSON.stringify(scores));
+}
+
+function getScores() {
+  try { return JSON.parse(localStorage.getItem('kotoba_scores') || '[]'); } catch { return []; }
+}
+
+function clearAllScores() {
+  if (!confirm('Hapus semua data skor? Tindakan ini tidak dapat dibatalkan.')) return;
+  localStorage.removeItem('kotoba_scores');
+  renderGuruPage();
+}
+
+
+
+// ════════════════════════════════════════
+//  DELETE SINGLE SCORE ROW
+// ════════════════════════════════════════
+function deleteScore(globalIdx) {
+  if (!confirm('Hapus entri skor ini?')) return;
+  const scores = getScores();
+  // globalIdx is the original index in the full scores array (reversed display)
+  scores.splice(globalIdx, 1);
+  localStorage.setItem('kotoba_scores', JSON.stringify(scores));
+  renderGuruPage();
+}
+
+// ════════════════════════════════════════
+//  EXPORT CSV
+// ════════════════════════════════════════
+function exportCSV() {
+  const scores = getScores();
+  if (scores.length === 0) { alert('Belum ada data untuk diekspor.'); return; }
+  const header = ['No','Nama Siswa','Tema','Kosakata','Benar','Salah','Skor (%)','Waktu'];
+  const rows = scores.map((s, i) => {
+    const tema = DB[s.temaKey];
+    return [i+1, s.nama, tema ? tema.labelId : s.temaKey, s.wordKanji, s.correct, s.wrong, s.pct, s.time].join(',');
+  });
+  const csv = [header.join(','), ...rows].join('\n');
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'skor_kotoba_' + new Date().toLocaleDateString('id-ID').replace(/\//g,'-') + '.csv';
+  a.click();
+}
+
+// ════════════════════════════════════════
+//  RENDER GURU PAGE
+// ════════════════════════════════════════
+function renderGuruPage() {
+  state.scoreFilter = state.scoreFilter || 'semua';
+  renderSummary();
+  renderScoreTable();
+}
+
+function renderSummary() {
+  const scores = getScores();
+  const total  = scores.length;
+  const siswa  = [...new Set(scores.map(s => s.nama))].length;
+  const avgPct = total > 0 ? Math.round(scores.reduce((a,s)=>a+s.pct,0)/total) : 0;
+  document.getElementById('guruSummary').innerHTML = `
+    <div class="summary-card"><div class="summary-val">${total}</div><div class="summary-lbl">Total Sesi Kuis</div></div>
+    <div class="summary-card"><div class="summary-val">${siswa}</div><div class="summary-lbl">Jumlah Siswa</div></div>
+    <div class="summary-card"><div class="summary-val">${avgPct}%</div><div class="summary-lbl">Rata-rata Skor</div></div>
+  `;
+}
+
+function filterScores(filter, btn) {
+  state.scoreFilter = filter;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderScoreTable();
+}
+
+function renderScoreTable() {
+  let scores = getScores();
+  const search = (document.getElementById('guruSearch')?.value || '').toLowerCase();
+  if (state.scoreFilter !== 'semua') scores = scores.filter(s => s.temaKey === state.scoreFilter);
+  if (search) scores = scores.filter(s => s.nama.toLowerCase().includes(search));
+
+  const tbody = document.getElementById('scoreTableBody');
+  const noMsg = document.getElementById('noDataMsg');
+  if (!tbody) return;
+
+  if (scores.length === 0) {
+    tbody.innerHTML = '';
+    noMsg.classList.remove('hidden');
+    renderSummary();
+    return;
+  }
+  noMsg.classList.add('hidden');
+
+  const allScores = getScores();
+  tbody.innerHTML = scores.slice().reverse().map((s, i) => {
+    const tema = DB[s.temaKey];
+    const badgeCls = s.pct >= 70 ? 'hi' : s.pct >= 40 ? 'mid' : 'lo';
+    // Find original index in full array for deletion
+    const origIdx = allScores.indexOf(s);
+    return `<tr>
+      <td style="color:#aaa;font-family:'JetBrains Mono',monospace;font-size:.75rem">${i+1}</td>
+      <td style="font-weight:600">${s.nama}</td>
+      <td><span class="tema-badge">${tema ? tema.label : s.temaKey}</span></td>
+      <td style="font-family:'Noto Serif JP',serif">${s.wordKanji}</td>
+      <td style="color:var(--moss);font-weight:700">${s.correct}</td>
+      <td style="color:var(--vermil)">${s.wrong}</td>
+      <td><span class="score-badge ${badgeCls}">${s.pct}%</span></td>
+      <td style="font-size:.75rem;color:#aaa;font-family:'JetBrains Mono',monospace;white-space:nowrap">${s.time}</td>
+      <td><button class="btn-del-row" onclick="deleteScore(${origIdx})">🗑 Hapus</button></td>
+    </tr>`;
+  }).join('');
+  renderSummary();
+}
+
+
+
+// ════════════════════════════════════════
+//  OPEN GAME
+// ════════════════════════════════════════
+function openGame(temaKey, wordIdx) {
+  state.gameFromTema = temaKey;
+  state.gameWordIdx = wordIdx;
+  state.gameScore = { correct: 0, wrong: 0 };
+  state.isChecking = false;
+  renderGame();
+  showPage('game');
+}
+
+// ════════════════════════════════════════
+//  RENDER GAME — FREE WRITE MODE
+// ════════════════════════════════════════
+function renderGame() {
+  const tema = DB[state.gameFromTema];
+  const word = tema.words[state.gameWordIdx];
+
+  const page = document.getElementById('page-game');
+  page.className = 'page active fade-in';
+
+  page.innerHTML = `
+  <div class="game-topbar">
+    <button class="btn-back" onclick="returnFromGame()">← Kembali ke Kartu</button>
+    <div class="game-score-display" id="scoreDisplay">Benar: 0 | Perlu perbaikan: 0</div>
+  </div>
+
+  <div class="game-card">
+    <div class="game-card-header">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:.68rem;opacity:.5;letter-spacing:.12em;margin-bottom:.3rem">TARGET KOTOBA</div>
+        <div class="game-target-kanji">${word.kanji}</div>
+      </div>
+      <div class="game-target-info">
+        <span class="game-target-kana">${word.kana} [${word.romaji}]</span>
+        <span class="game-target-meaning">${word.meaning} — ${word.desc}</span>
+        <button class="btn-audio" style="width:44px;height:44px;margin-top:.6rem" onclick="speakWord('${word.kana}')">
+          <div class="audio-ripple"></div>
+          <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="game-body">
+      <div class="freewrite-label">BUAT KALIMATMU SENDIRI ▼</div>
+      <textarea class="freewrite-area" id="freewriteInput" placeholder="Tuliskan kalimatmu menggunakan ${word.kanji} di sini...
+Contoh: ${word.kanji}を使った文を書いてください。" rows="3"></textarea>
+
+      <div class="game-controls">
+        <button class="btn-game btn-check" id="btnCheck" onclick="checkFreewrite()">✓ Koreksi Kalimat</button>
+        <button class="btn-game btn-reset" onclick="resetFreewrite()">↺ Tulis Ulang</button>
+      </div>
+
+      <div class="game-feedback" id="gameFeedback"></div>
+
+      <div class="game-score-bar">
+        <div class="score-item"><div class="score-dot-correct"></div>Benar: <span id="sc">0</span></div>
+        <div class="score-item"><div class="score-dot-wrong"></div>Perlu perbaikan: <span id="sw">0</span></div>
+      </div>
+
+      <div style="margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--washi-2);display:flex;gap:.5rem;flex-wrap:wrap;align-items:center">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:.68rem;color:#aaa;letter-spacing:.06em">REFERENSI BUNPOU:</span>
+        ${word.bunpou.map(b => `<span style="font-family:'JetBrains Mono',monospace;font-size:.72rem;background:rgba(27,58,92,.07);color:var(--indigo);padding:.15rem .5rem;border-radius:2rem;border:1px solid rgba(27,58,92,.12)">${b.pattern}</span>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+// ════════════════════════════════════════
+//  FREE WRITE — KOREKSI VIA AI
+// ════════════════════════════════════════
+async function checkFreewrite() {
+  const input = document.getElementById('freewriteInput');
+  const fb = document.getElementById('gameFeedback');
+  const btn = document.getElementById('btnCheck');
+  const tema = DB[state.gameFromTema];
+  const word = tema.words[state.gameWordIdx];
+
+  const userSentence = (input.value || '').trim();
+  if (!userSentence) {
+    fb.className = 'game-feedback info-fb';
+    fb.innerHTML = '⚠️ Tulis dulu kalimatmu sebelum dikoreksi ya!';
+    return;
+  }
+
+  if (state.isChecking) return;
+  state.isChecking = true;
+  btn.disabled = true;
+
+  fb.className = 'game-feedback loading-fb';
+  fb.innerHTML = `<span class="spinner"></span> Sedang menganalisis kalimatmu...`;
+  input.classList.remove('correct-border','wrong-border');
+
+  const prompt = `Kamu adalah guru bahasa Jepang yang ramah dan membantu. Seorang siswa baru saja menulis kalimat bahasa Jepang berikut:
+
+Kalimat siswa: "${userSentence}"
+Kotoba target: ${word.kanji} (${word.kana}) — artinya: ${word.meaning}
+Tema: ${tema.label} (${tema.labelId})
+
+Tugas kamu:
+1. Cek apakah kalimat tersebut menggunakan kotoba "${word.kanji}" dengan benar.
+2. Cek grammar/bunpou: partikel, bentuk verba, pola kalimat.
+3. Berikan penilaian: BENAR atau PERLU_PERBAIKAN (satu kata ini saja di baris pertama, tanpa spasi atau tanda baca lain).
+4. Setelah penilaian, berikan penjelasan dalam bahasa Indonesia yang jelas dan ramah:
+   - Jika BENAR: puji kalimatnya, sebutkan apa yang bagus, dan berikan variasi atau pengembangan kalimat.
+   - Jika PERLU_PERBAIKAN: tunjukkan bagian yang salah, jelaskan mengapa, dan berikan kalimat yang benar.
+5. Format respons:
+   Baris 1: BENAR atau PERLU_PERBAIKAN
+   Baris 2 dst: Penjelasan lengkap dalam bahasa Indonesia.
+   Jika perlu koreksi, sertakan: "Koreksi: [kalimat yang benar]"
+
+Jawab dalam bahasa Indonesia, singkat tapi jelas (maksimal 6 kalimat).`;
+
+  try {
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+
+    const data = await response.json();
+    const fullText = data.content.map(i => i.text || '').join('\n').trim();
+    const lines = fullText.split('\n');
+    const verdict = lines[0].trim().toUpperCase();
+    const explanation = lines.slice(1).join('\n').trim();
+
+    const isCorrect = verdict === 'BENAR';
+
+    if (isCorrect) {
+      state.gameScore.correct++;
+      fb.className = 'game-feedback correct-fb';
+      input.classList.add('correct-border');
+    } else {
+      state.gameScore.wrong++;
+      fb.className = 'game-feedback wrong-fb';
+      input.classList.add('wrong-border');
+    }
+    // Save score to localStorage
+    if (state.currentStudentName) {
+      saveScore(state.currentStudentName, state.gameFromTema, word.kanji, state.gameScore.correct, state.gameScore.wrong);
+    }
+
+    fb.innerHTML = `
+      <strong>${isCorrect ? '✅ Kalimat Benar!' : '📝 Perlu Perbaikan'}</strong><br>
+      <div style="margin-top:.5rem;white-space:pre-line;color:inherit">${escapeHtml(explanation)}</div>
+    `;
+
+    updateScore();
+  } catch (err) {
+    fb.className = 'game-feedback info-fb';
+    fb.innerHTML = `⚠️ Terjadi kesalahan saat menghubungi AI. Pastikan koneksi internet tersedia dan coba lagi.<br><small style="opacity:.7">Error: ${err.message}</small>`;
+  } finally {
+    state.isChecking = false;
+    btn.disabled = false;
+  }
+}
+
+function escapeHtml(text) {
+  return text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function resetFreewrite() {
+  const input = document.getElementById('freewriteInput');
+  const fb = document.getElementById('gameFeedback');
+  if (input) { input.value = ''; input.classList.remove('correct-border','wrong-border'); input.focus(); }
+  if (fb) { fb.className = 'game-feedback'; fb.innerHTML = ''; }
+  state.isChecking = false;
+  const btn = document.getElementById('btnCheck');
+  if (btn) btn.disabled = false;
+}
+
+function updateScore() {
+  const sc = document.getElementById('sc');
+  const sw = document.getElementById('sw');
+  const sd = document.getElementById('scoreDisplay');
+  if (sc) sc.textContent = state.gameScore.correct;
+  if (sw) sw.textContent = state.gameScore.wrong;
+  if (sd) sd.textContent = `Benar: ${state.gameScore.correct} | Perlu perbaikan: ${state.gameScore.wrong}`;
+}
+
+function returnFromGame() {
+  state.currentTema = state.gameFromTema;
+  state.currentWordIdx = state.gameWordIdx;
+  renderDetail();
+  showPage('detail');
+}
+
+// ════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════
+buildHome();
+
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  const tema = params.get('tema');
+  const id = parseInt(params.get('id') || '0');
+  if (tema && DB[tema]) {
+    state.currentTema = tema;
+    state.currentWordIdx = Math.min(id, DB[tema].words.length-1);
+    renderDetail();
+    showPage('detail');
+  }
+})();
+// ════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════
+buildHome();
+
+document.getElementById('inputNama').addEventListener('keydown', e => { if(e.key==='Enter') confirmNamaSiswa(); });
+document.getElementById('inputPass').addEventListener('keydown', e => { if(e.key==='Enter') loginGuru(); });
+
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  const tema = params.get('tema');
+  const id = parseInt(params.get('id') || '0');
+  if (tema && DB[tema]) {
+    state.currentTema = tema;
+    state.currentWordIdx = Math.min(id, DB[tema].words.length-1);
+    renderDetail();
+    showPage('detail');
+  }
+})();
+</script>
+</body>
+</html>
